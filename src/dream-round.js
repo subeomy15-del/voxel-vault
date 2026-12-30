@@ -1,4 +1,4 @@
-import {DREAM_TEAMS,FLOOR,bedOf,bedCover,generatorOf,spawnOf} from './dream-map.js?v=50';
+import {DREAM_TEAMS,FLOOR,bedOf,bedCover,generatorOf,spawnOf} from './dream-map.js?v=51';
 // Rules and opponents for Dream Defenders. World access is injected, so a whole
 // match can run without a browser.
 export const DREAM_MODE=Object.freeze({id:'dream-defenders',name:'Dream Defenders',icon:'☾',color:'#ad72ff',tag:'AI BED BATTLE',description:'Guard your bed, bridge to rival islands and wake every other team.',duration:600,suddenDeath:420});

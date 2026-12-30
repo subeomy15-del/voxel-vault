@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {World} from '../src/world.js?v=50';
-import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=50';
-import {BIOME_DETAIL} from '../src/biome-detail.js?v=50';
-import {BLOCKS} from '../src/data.js?v=50';
-import {freshState,saveState,loadState} from '../src/save.js?v=50';
+import {World} from '../src/world.js?v=51';
+import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=51';
+import {BIOME_DETAIL} from '../src/biome-detail.js?v=51';
+import {BLOCKS} from '../src/data.js?v=51';
+import {freshState,saveState,loadState} from '../src/save.js?v=51';
 test('all surface biomes have implemented habitat profiles with real registered resources',()=>{
  assert.deepEqual(Object.keys(BIOME_DETAIL).sort(),Object.keys(BIOME_DEFINITIONS).sort());
  for(const p of Object.values(BIOME_DETAIL)){for(const type of [...p.cover,p.rock])assert.ok(BLOCKS[type],type);assert.ok(p.density>=0&&p.density<.5);}

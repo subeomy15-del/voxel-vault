@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {World} from '../src/world.js?v=50';
-import {habitatInstances} from '../src/visual-habitat.js?v=50';
-import {meshChunk} from '../src/mesh.js?v=50';
+import {World} from '../src/world.js?v=51';
+import {habitatInstances} from '../src/visual-habitat.js?v=51';
+import {meshChunk} from '../src/mesh.js?v=51';
 test('visual foliage works in old saves without modifying terrain or player edits',()=>{
  for(const terrain of[6,10,11,12]){
   const w=new World(7821,[],terrain),before=[...w.edits];let count=0;

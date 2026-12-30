@@ -1,12 +1,12 @@
-import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=50';
-import {armorInfusion} from './infusions.js?v=50';
-import {potionPower} from './potions.js?v=50';
-import { trapAt } from './traps.js?v=50';
-import { BLOCKS, ITEMS } from './data.js?v=50';
-import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=50';
-import { CROUCH_KEYS } from './controls.js?v=50';
+import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=51';
+import {armorInfusion} from './infusions.js?v=51';
+import {potionPower} from './potions.js?v=51';
+import { trapAt } from './traps.js?v=51';
+import { BLOCKS, ITEMS } from './data.js?v=51';
+import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=51';
+import { CROUCH_KEYS } from './controls.js?v=51';
 
-export const MOVEMENT = Object.freeze({ walk: 4.8, sprint: 7.4, crouch: 3, jump: 8.8, gravity: 24, coyote: .11, buffer: .14, step: .52, mantle: 1.25 });
+export const MOVEMENT = Object.freeze({ walk: 4.8, sprint: 7.4, crouch: 3, bridge: 5, jump: 8.8, gravity: 24, coyote: .11, buffer: .14, step: .52, mantle: 1.25 });
 const approach = (current, target, amount) => current < target ? Math.min(target, current + amount) : Math.max(target, current - amount);
 const sprintKeys = ['ShiftLeft', 'ShiftRight'];
 const crouchKeys = () => CROUCH_KEYS;
@@ -174,7 +174,7 @@ export function movePlayer(g, dt) {
   g.stamina = Math.max(0, Math.min(100, g.stamina + dt * (g.sprinting ? -9 : 22)));
   const wing = ITEMS[g.state.glider], boost = Math.max(g.state.effects?.speed>0?1.5:1,1+potionPower(g.state,'speed')) * (1+(g.state.dimension==='nether'?armorInfusion(g.state,'ash_walker'):g.world.landmarks.some(l=>l.type==='ruin'&&Math.hypot(l.x-g.pos.x,l.z-g.pos.z)<24)?armorInfusion(g.state,'ruin_seeker'):0)) * (trapAt(g, g.pos)?.snare && !g.creative ? .25 : 1);
   const developerBoost=developerMovementSpeed(g,dt), handling=Math.sqrt(developerBoost);
-  const speed = developerBoost * (g.gliding ? Math.max(7, wing.glideSpeed + Math.max(0, -g.pitch) * 7 - Math.max(0, g.pitch) * 4) : (inWater ? 3.1 : g.dashTime > 0 ? 15 : g.crouching ? MOVEMENT.crouch : g.sprinting ? MOVEMENT.sprint : MOVEMENT.walk) * boost * (g.grounded&&!flying&&g.world.get(Math.floor(g.pos.x),Math.floor(g.pos.y-.05),Math.floor(g.pos.z))==='mud'?.78:1) * (g.eating ? .5 : g.drawState ? .75 : 1));
+  const speed = developerBoost * (g.gliding ? Math.max(7, wing.glideSpeed + Math.max(0, -g.pitch) * 7 - Math.max(0, g.pitch) * 4) : (inWater ? 3.1 : g.dashTime > 0 ? 15 : g.crouching ? (g.placeHeld && ITEMS[g.held]?.place ? MOVEMENT.bridge : MOVEMENT.crouch) : g.sprinting ? MOVEMENT.sprint : MOVEMENT.walk) * boost * (g.grounded&&!flying&&g.world.get(Math.floor(g.pos.x),Math.floor(g.pos.y-.05),Math.floor(g.pos.z))==='mud'?.78:1) * (g.eating ? .5 : g.drawState ? .75 : 1));
   if (g.dashTime > 0 && !g.moving) { forward = 1; g.moving = true; }
   const wishX = -Math.sin(g.yaw) * forward + Math.cos(g.yaw) * sideways, wishZ = -Math.cos(g.yaw) * forward - Math.sin(g.yaw) * sideways;
   g.wish = { x: wishX, z: wishZ };

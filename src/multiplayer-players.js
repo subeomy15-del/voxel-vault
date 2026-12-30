@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import { PlayerModel } from './player-model.js?v=50';
+import { PlayerModel } from './player-model.js?v=51';
 
 export class MultiplayerPlayers {
   constructor(renderer, client) {

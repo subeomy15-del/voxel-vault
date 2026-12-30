@@ -1,10 +1,10 @@
 import * as THREE from '../vendor/three.module.js';
-import {PlayerModel} from './player-model.js?v=50';
-import {developerFlag} from './developer-tools.js?v=50';
-import {icon} from './icons.js?v=50';
-import {ITEMS} from './data.js?v=50';
-import {DreamRound,DREAM_SHOP,SWORDS} from './dream-round.js?v=50';
-import {DREAM_COURSE,DREAM_TEAMS,generatorOf,spawnOf} from './dream-map.js?v=50';
+import {PlayerModel} from './player-model.js?v=51';
+import {developerFlag} from './developer-tools.js?v=51';
+import {icon} from './icons.js?v=51';
+import {ITEMS} from './data.js?v=51';
+import {DreamRound,DREAM_SHOP,SWORDS} from './dream-round.js?v=51';
+import {DREAM_COURSE,DREAM_TEAMS,generatorOf,spawnOf} from './dream-map.js?v=51';
 const clock=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.floor(Math.max(0,t)%60)).padStart(2,'0')}`;
 /** Connects the Dream Defenders rules to the player, world, scene and interface. */
 export class DreamDefenders{

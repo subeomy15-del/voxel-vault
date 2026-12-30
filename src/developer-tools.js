@@ -1,4 +1,4 @@
-import { ITEMS } from './data.js?v=50';
+import { ITEMS } from './data.js?v=51';
 
 export const DEVELOPER_CODE = '73918402658391047265';
 export const developerAllowed = game => !!game.state;

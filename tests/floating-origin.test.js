@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
-import {FloatingOrigin} from '../src/floating-origin.js?v=50';
-import {ParticlePool} from '../src/particles.js?v=50';
-import {World} from '../src/world.js?v=50';
-import {meshChunk} from '../src/mesh.js?v=50';
+import {FloatingOrigin} from '../src/floating-origin.js?v=51';
+import {ParticlePool} from '../src/particles.js?v=51';
+import {World} from '../src/world.js?v=51';
+import {meshChunk} from '../src/mesh.js?v=51';
 
 test('render rebasing keeps hierarchy, shadows and camera relative while restoring logical positions even on failure',()=>{
  const scene=new THREE.Scene(),origin=new FloatingOrigin(),camera=new THREE.PerspectiveCamera(),mob=new THREE.Group(),wing=new THREE.Object3D();

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Game } from '../src/game.js?v=50';
-import { Parkour } from '../src/parkour.js?v=50';
-import { CLOUDSTEP } from '../src/parkour-course.js?v=50';
-import { movementInput, releaseJump } from '../src/movement.js?v=50';
-import { slotKey } from '../src/save.js?v=50';
+import { Game } from '../src/game.js?v=51';
+import { Parkour } from '../src/parkour.js?v=51';
+import { CLOUDSTEP } from '../src/parkour-course.js?v=51';
+import { movementInput, releaseJump } from '../src/movement.js?v=51';
+import { slotKey } from '../src/save.js?v=51';
 
 function harness() {
   const storage = { data: new Map(), writes: [], getItem(key) { return this.data.get(key) || null; }, setItem(key, value) { this.data.set(key, value); this.writes.push(key); } };
@@ -146,7 +146,7 @@ test('holding forward over the launch pad reaches the elevated sky deck without 
 });
 
 test('all expanded campaign jumps are reachable with normal movement at 60 and 20 FPS', async()=>{
- const {CAMPAIGN}=await import('../src/parkour-course.js?v=50');const {game,course}=harness();
+ const {CAMPAIGN}=await import('../src/parkour-course.js?v=51');const {game,course}=harness();
  for(const c of CAMPAIGN.slice(1))for(const dt of [1/60,.05]){
   course.start(c.id);
   for(let i=0;i<c.platforms.length-1;i++){
