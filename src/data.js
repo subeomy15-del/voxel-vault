@@ -1,9 +1,9 @@
-import {installExploration} from './exploration-content.js?v=43';
-import {installAltars} from './infusion-registry.js?v=43';
-import {installPotions} from './potion-content.js?v=43';
-import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=43';
-import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=43';
-import { installContent } from './badlands-content.js?v=43';
+import {installExploration} from './exploration-content.js?v=48';
+import {installAltars} from './infusion-registry.js?v=48';
+import {installPotions} from './potion-content.js?v=48';
+import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=48';
+import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=48';
+import { installContent } from './badlands-content.js?v=48';
 export const VERSION = 2;
 export const BLOCKS = {
   grass: { name: 'Grass block', color: '#6c944f', solid: true, hardness: .65 },
@@ -256,7 +256,7 @@ Object.assign(ITEMS,{
 Object.assign(ITEMS,{
   relic_shard:{name:'Relic Shard',color:'#e7bb67',kind:'material',description:'Treasure from outposts and Rift anchors. Trade at a Relic Forge.'},
   forge_seal:{name:'Forge Seal',color:'#9ec9d6',kind:'material',description:'A rare seal earned from the Ender Dragon or a completed Rift Run. Required for sacred forge gear.'},
- grappling_hook:{name:'Grappling Hook',color:'#b5c3cb',kind:'grapple',description:'Aim at solid terrain and press E to pull yourself up. 24-block reach, 2-second cooldown.'},
+ grappling_hook:{name:'Grappling Hook',color:'#b5c3cb',kind:'grapple',description:'Aim at solid terrain and right click to pull yourself up. 24-block reach, 2-second cooldown.'},
  ruby_blade:{name:'Ruby Lifeblade',color:'#e26581',kind:'sword',damage:11,leech:1,tier:5,description:'Melee hits restore one health. A relic-forged ruby blade.'},
  sapphire_blade:{name:'Sapphire Frostblade',color:'#77c6ee',kind:'sword',damage:10,slow:2,tier:5,description:'Melee hits slow your target for two seconds.'},
  warhammer:{name:'Iron Warhammer',color:'#a5b9c8',kind:'sword',model:'hammer',damage:19,cooldown:.85,tier:5,description:'A heavy, slower hit. 19 damage with a 0.85-second recovery.'},
@@ -270,8 +270,8 @@ Object.assign(ITEMS,{
  explorer_cookie:{name:'Explorer Cookie',color:'#b98655',kind:'food',nutrition:5,saturation:5,description:'A compact sweet snack for long journeys.'},
   crystal_carrot:{name:'Crystal Carrot',color:'#a9dbc8',kind:'food',nutrition:6,saturation:8,effect:'nightvision',duration:120,description:'Food and two minutes of night vision.'}
 });
-ITEMS.firecracker={name:'Firecracker',color:'#c96958',kind:'firecracker',description:'Press E for a celebration burst. While gliding, it boosts you forward and upward.'};
-ITEMS.blast_charge={name:'Blast Charge',color:'#d88658',kind:'explosive',description:'A compact mining charge. Press E to place it ahead, then sprint clear before it detonates.'};
+ITEMS.firecracker={name:'Firecracker',color:'#c96958',kind:'firecracker',description:'Right click for a celebration burst. While gliding, it boosts you forward and upward.'};
+ITEMS.blast_charge={name:'Blast Charge',color:'#d88658',kind:'explosive',description:'A compact mining charge. Right click to place it ahead, then sprint clear before it detonates.'};
 Object.assign(ITEMS,{dawnblade:{name:'Dawnblade',color:'#f0c878',kind:'sword',damage:22,leech:2,tier:6,description:'Sacred sunsteel blade. Hits restore two health.'},aegis_armor:{name:'Aegis Armor',color:'#d8c996',kind:'armor',reduction:.78,description:'Sacred armor that reduces incoming damage by 78%.'},seraph_glider:{name:'Seraph Glider',color:'#e2c58e',kind:'glider',ore:'gold',glideSpeed:21,sink:.5,description:'Sacred wings with exceptional speed and gentle descent.'},sacred_orb:{name:'Sacred Orb',color:'#f0d18c',kind:'orb',description:'A sacred focus orb. Use it to blink safely across the islands.'}});
 Object.assign(ITEMS,{blaze_rod:{name:'Blaze rod',color:'#e9ae4e',kind:'material'},blaze_powder:{name:'Blaze powder',color:'#d5803f',kind:'material'},ender_pearl:{name:'Ender pearl',color:'#529d92',kind:'material'},eye_of_ender:{name:'Eye of Ender',color:'#83c4a5',kind:'eye',description:'Use in the Overworld to seek a stronghold. Every throw consumes one Eye; use on an empty portal frame to insert it.'}});
 export const RECIPES = [

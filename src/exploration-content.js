@@ -1,7 +1,7 @@
 export function installExploration(blocks,items,recipes,smelting){
  blocks.waystone={name:'Waystone',color:'#7b9fa1',solid:true,hardness:2};
  items.waystone={...blocks.waystone,place:true,description:'Place and activate to link a safe destination in this realm. Up to 32 destinations.'};
- items.fishing_rod={name:'Riverline rod',color:'#bb9b68',kind:'fishing',description:'Aim into water and press E to cast. When the float splashes, press E again to reel in.'};
+ items.fishing_rod={name:'Riverline rod',color:'#bb9b68',kind:'fishing',description:'Aim into water and right click to cast. When the float splashes, right click again to reel in.'};
  items.river_fish={name:'Silverfin',color:'#91b7af',kind:'food',nutrition:2,saturation:1,raw:true,description:'A freshwater catch. Cook it in a furnace for a filling meal.'};
  items.sea_fish={name:'Copperback',color:'#c79464',kind:'food',nutrition:3,saturation:1,raw:true,description:'A coastal catch. Cook it for a hearty meal.'};
  items.grilled_fish={name:'Herbed fish',color:'#cda46a',kind:'food',nutrition:7,saturation:10,description:'A cooked catch: 7 food and 10 stored energy.'};

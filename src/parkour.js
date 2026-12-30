@@ -1,9 +1,9 @@
-import {developerFlag} from './developer-tools.js?v=47';
-import { CLOUDSTEP,COURSES } from './parkour-course.js?v=43';
-import { GameTimer } from './game-timer.js?v=43';
-import { freshState } from './save.js?v=43';
-import { TowerRuntime } from './tower-runtime.js?v=47';
-import { awardTowerSummit } from './tower-rewards.js?v=43';
+import {developerFlag} from './developer-tools.js?v=48';
+import { CLOUDSTEP,COURSES } from './parkour-course.js?v=48';
+import { GameTimer } from './game-timer.js?v=48';
+import { freshState } from './save.js?v=48';
+import { TowerRuntime } from './tower-runtime.js?v=48';
+import { awardTowerSummit } from './tower-rewards.js?v=48';
 
 export class Parkour {
   constructor(game){this.game=game;game.parkour=this;this.timer=new GameTimer();this.course=CLOUDSTEP;this.checkpoint=0;this.respawnTime=0;this.pulse=0;this.towerRuntime=new TowerRuntime(game,this);}
@@ -22,7 +22,7 @@ export class Parkour {
     g.state=state;g.events.length=0;g.loadWorld();g.screen=null;g.grounded=true;
     this.timer.reset();this.checkpoint=0;this.falls=0;this.respawnTime=0;this.padCooldown=0;this.pulse=0;this.newBest=false;this.storageFailed=false;
     this.summitReward=null;this.towerRuntime.reset(this.course);
-    g.toast(this.course.name,this.course.tower?'Climb the colored floors to the summit. Each floor saves a checkpoint. Shift sprint · Space jump · Ctrl crouch.':'Follow the ivory platforms. Shift to sprint · Space to jump · R to retry a checkpoint.');
+    g.toast(this.course.name,this.course.tower?'Climb the colored floors to the summit. Each floor saves a checkpoint. Sprint, jump and crouch through each floor.':'Follow the ivory platforms. Sprint for distance · Space to jump · R to retry a checkpoint.');
     return true;
   }
   leave(){

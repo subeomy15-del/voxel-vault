@@ -8,17 +8,17 @@
   <meta name="description" content="Climb three colorful parkour towers with eight kinds of obstacles and summit rewards. Play 12 courses, 14 arcade games, multiplayer, or your own block world.">
   <title>Voxel Vault — Skybound Arcade</title>
   <link rel="icon" href="./favicon.svg?v=43" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=43">
-  <link rel="stylesheet" href="./src/natural.css?v=43">
-  <link rel="stylesheet" href="./src/multiplayer.css?v=43">
-  <link rel="stylesheet" href="./src/multiplayer-modes.css?v=43">
-  <link rel="stylesheet" href="./src/field-goals.css?v=43">
-  <link rel="stylesheet" href="./src/polish-ui.css?v=43">
-  <link rel="stylesheet" href="./src/parkour.css?v=43">
-  <link rel="stylesheet" href="./src/blockworld.css?v=43">
-  <link rel="stylesheet" href="./src/arcade.css?v=43">
-  <link rel="stylesheet" href="./src/pathways.css?v=43">
-  <link rel="stylesheet" href="./src/tower.css?v=43">
+  <link rel="stylesheet" href="./style.css?v=48">
+  <link rel="stylesheet" href="./src/natural.css?v=48">
+  <link rel="stylesheet" href="./src/multiplayer.css?v=48">
+  <link rel="stylesheet" href="./src/multiplayer-modes.css?v=48">
+  <link rel="stylesheet" href="./src/field-goals.css?v=48">
+  <link rel="stylesheet" href="./src/polish-ui.css?v=48">
+  <link rel="stylesheet" href="./src/parkour.css?v=48">
+  <link rel="stylesheet" href="./src/blockworld.css?v=48">
+  <link rel="stylesheet" href="./src/arcade.css?v=48">
+  <link rel="stylesheet" href="./src/pathways.css?v=48">
+  <link rel="stylesheet" href="./src/tower.css?v=48">
 </head>
 <body>
   <div id="world"></div>
@@ -27,7 +27,7 @@
     <div class="hud-top"><button class="brand small" data-action="pause"><svg class="brand-mark" width="28" height="28" aria-hidden="true" viewBox="0 0 64 64"><path d="M4 17 32 2l28 15v31L32 63 4 48Z" fill="#111e21"/><path d="m8 19 24-13 24 13-24 13Z" fill="#b7cb8b"/><path d="m8 19 24 13v26L8 45Z" fill="#596944"/><path d="m32 32 24-13v26L32 58Z" fill="#2f4036"/><path d="m8 19 24 13 24-13v6L32 38 8 25Z" fill="#d7bf7e"/><path d="m15 31 7 4 5 13 5 3v7l-9-5Z" fill="#ede0ac"/><path d="m32 51 5-3 5-17 7-4-8 26-9 5Z" fill="#af945b"/><path d="m19 19 13-7 13 7-13 7Z" fill="#64784b"/><path d="m25 19 7-4 7 4-7 4Z" fill="#ede0ac"/><path d="M10 20v24l9 5M34 34l20-11" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/></svg> VOXEL VAULT</button><div class="compass" id="compass"></div><button class="icon-button camera-button" data-action="camera" aria-label="Switch camera view" title="Camera view (P / F5)">▣</button><button class="icon-button" data-action="pause" aria-label="Pause game">Ⅱ</button></div>
     <div id="location"><span class="eyebrow">SURVIVAL WORLD</span><strong>Verdant Wilds</strong><small>Day 1 · Morning</small></div>
     <button id="aura-points" data-action="enchant" aria-label="Open aura enchanting">Aura 0 · Enchant</button>
-    <div id="quick-guide"><span><kbd>WASD</kbd> Move <kbd>Mouse</kbd> Look</span><span><kbd>Space</kbd> Jump <kbd>Shift</kbd> Sprint</span><span><kbd>E</kbd> Use, plant, harvest / place</span></div>
+    <div id="quick-guide"><span><kbd>WASD</kbd> Move <kbd>Mouse</kbd> Look</span><span><kbd>Space</kbd> Jump <kbd data-key="sprint">Ctrl</kbd> Sprint</span><span><kbd>Right click</kbd> Use, plant, harvest / place</span></div>
     <div id="rift-objective" hidden></div><button id="quest" data-action="journal"></button>
     <div id="boss" hidden><div><span>THE VAULT GUARDIAN</span><small id="boss-phase"></small></div><div class="meter"><i id="boss-fill"></i></div></div>
     <div id="crosshair"><i></i><i></i><i></i><i></i></div>
@@ -37,7 +37,7 @@
     <div id="survival"><div class="health-row"><span id="hearts"></span><span id="armor"></span></div><div class="food-row"><span id="food-label">Food 20/20</span><div class="food-meter"><i id="food-fill"></i><i id="reserve-fill"></i></div><small id="reserve-label">Energy 5</small></div><div class="stamina"><i></i></div></div>
     <div id="active-effects"></div><div id="flight-status"></div><div id="action-progress" hidden><span></span><div><i></i></div></div>
     <div id="pickups" aria-live="polite"></div><div id="item-name"></div><div id="hotbar"></div>
-    <div class="hud-bottom"><span><kbd>Tab</kbd> Backpack &nbsp; <kbd>C</kbd> Craft &nbsp; <kbd>M</kbd> Map</span><span id="save-state" role="status" aria-live="polite">Not saved yet</span></div>
+    <div class="hud-bottom"><span><kbd data-key="inventory">E</kbd> Backpack & crafting &nbsp; <kbd>M</kbd> Map</span><span id="save-state" role="status" aria-live="polite">Not saved yet</span></div>
     <div id="combat-message"></div><div id="damage"></div>
   </div>
   <main id="overlay"></main>
@@ -45,6 +45,6 @@
   <div id="loading"><span class="loader-cube">⬡</span><strong>Loading your world</strong><small>Getting your blocks ready.</small></div>
   <div id="touch-controls" hidden><div id="stick"><i></i></div><div class="touch-actions"><button data-touch="jump" aria-label="Jump">↑</button><button data-touch="crouch" aria-label="Crouch" hidden>↓</button><button data-touch="attack" aria-label="Mine or attack">⚒</button><button data-touch="interact" aria-label="Interact or place">E</button><button data-action="inventory" aria-label="Backpack">▦</button><button data-touch="dash" aria-label="Dodge dash">»</button><button data-touch="heal" aria-label="Eat food">♧</button><button data-touch="firecracker" aria-label="Use firecracker boost" hidden>✦</button><button data-touch="glide" aria-label="Toggle glider" hidden>△</button></div></div>
   <noscript>This adventure needs JavaScript enabled.</noscript>
-  <script type="module" src="./src/main.js?v=47"></script>
+  <script type="module" src="./src/main.js?v=48"></script>
 </body>
 </html>

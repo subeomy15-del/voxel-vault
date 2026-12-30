@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {World,WORLD_BOTTOM} from '../src/world.js?v=43';
-import {freshState,loadState,saveState} from '../src/save.js?v=43';
-import {meshChunk} from '../src/mesh.js?v=43';
+import {World,WORLD_BOTTOM} from '../src/world.js?v=48';
+import {freshState,loadState,saveState} from '../src/save.js?v=48';
+import {meshChunk} from '../src/mesh.js?v=48';
 
 test('terrain and editable meshes continue in both directions in all realms',()=>{
  for(const dimension of ['overworld','nether','ender'])for(const x of [-2400,2400]){

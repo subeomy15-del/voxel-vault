@@ -5,7 +5,7 @@ export const CHAPTERS=[
  {title:'Cross into the Nether',realm:'Overworld',hint:'Pack cooked food, armor, a bow and arrows. Follow the portal marker near home and walk through the frame.',action:'journal'},
  {title:'Conquer the Ashen Fortress',realm:'Nether',hint:'Follow the fortress marker to 72, −48. Avoid lava and magma. Defeat its guardian to unseal the End portal.',action:'map'},
  {title:'Enter the End',realm:'Nether',hint:'Take a bow, arrows, armor and a glider. Use the portal inside the cleared fortress. The arrival portal leads home.',action:'inventory'},
- {title:'Defeat the Ender Dragon',realm:'End',hint:'Find the altar at 0, −7. Press E to awaken the dragon. Shoot its four healing crystals, dodge its attacks and strike when it lands.',action:'journal'},
+ {title:'Defeat the Ender Dragon',realm:'End',hint:'Find the altar at 0, −7. Right click to awaken the dragon. Shoot its four healing crystals, dodge its attacks and strike when it lands.',action:'journal'},
  {title:'Bring the trophy home',realm:'End',hint:'Your Dragon Egg is in your backpack. Return through the End portal, then use the Nether arrival portal to reach the Overworld.',action:'inventory'},
  {title:'Your world, your next adventure',realm:'Overworld',hint:'The dragon is defeated. Build a trophy hall, explore the outposts, master gliding or take on the optional Rift Run.',action:'journal'}
 ];

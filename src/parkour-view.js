@@ -1,4 +1,4 @@
-import { PlayerModel } from './player-model.js?v=43';
+import { PlayerModel } from './player-model.js?v=48';
 import * as THREE from '../vendor/three.module.js';
 
 export class ParkourView {

@@ -81,3 +81,7 @@ body:not([data-screen="play"]) #toasts{bottom:24px;left:24px;width:300px;max-wid
 @media(max-width:600px){.classic-pack{padding:10px}.pack-top{grid-template-columns:50px 105px 1fr;gap:8px}.pack-gear .pack-slot{width:45px}.pack-character svg{width:96px}.pack-workshop{padding:3px}.pack-workshop h3{font-size:16px}.pack-workshop p{display:none}.pack-workshop>small{font-size:10px;margin-top:8px}.pack-storage,.pack-hotbar{gap:2px}.pack-slot{border-width:2px!important}.pack-slot b{font-size:10px}.pack-craft{font-size:11px!important;padding:5px!important}.pack-craft img{width:25px!important}.pack-storage{max-height:230px}}
 
 @media(min-width:601px){.classic-pack{max-width:600px;padding:12px}.pack-top{grid-template-columns:58px 140px 1fr;gap:12px;margin-bottom:10px}.pack-character svg{max-height:156px}.pack-character small{margin-bottom:5px}.pack-gear .pack-slot{width:46px}.pack-equipment{gap:3px}.pack-storage{max-height:240px}.pack-label{margin:8px 0 5px}}
+/* In-game HUD spacing: readouts stack on the left, status sits clear of the hotbar. */
+.hide-game-ui #developer-launcher{visibility:hidden}
+body[data-screen="play"] #developer-launcher{left:auto!important;right:16px!important;bottom:34px!important;padding:6px 10px!important;font-size:11px!important;opacity:.75}
+@media(min-width:701px){#location{top:68px}#survival{bottom:122px}#item-name{bottom:100px;z-index:1}}
