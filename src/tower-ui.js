@@ -1,7 +1,7 @@
-import {controlLabel} from './controls.js?v=50';
-import { TOWER_WORLDS } from './tower-course.js?v=50';
-import { readTowerProfile, TOWER_TROPHIES } from './tower-rewards.js?v=50';
-import { formatRunTime } from './game-timer.js?v=50';
+import {controlLabel} from './controls.js?v=51';
+import { TOWER_WORLDS } from './tower-course.js?v=51';
+import { readTowerProfile, TOWER_TROPHIES } from './tower-rewards.js?v=51';
+import { formatRunTime } from './game-timer.js?v=51';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const towerArt=world=>`<div class="tower-art" aria-hidden="true"><div class="tower-halo"></div><div class="tower-stack">${world.stages.map((s,i)=>`<i style="--floor:${s.color};--step:${i}"><b></b></i>`).reverse().join('')}<span>♛</span></div><div class="tower-cloud cloud-one"></div><div class="tower-cloud cloud-two"></div></div>`;

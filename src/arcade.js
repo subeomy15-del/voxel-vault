@@ -1,12 +1,12 @@
-import {controlLabel} from './controls.js?v=50';
-import {developerFlag} from './developer-tools.js?v=50';
-import {PartyView} from './party-view.js?v=50';
-import {partyDash,partyObjective} from './party-rules.js?v=50';
-import {DreamDefenders} from './dream-defenders.js?v=50';
+import {controlLabel} from './controls.js?v=51';
+import {developerFlag} from './developer-tools.js?v=51';
+import {PartyView} from './party-view.js?v=51';
+import {partyDash,partyObjective} from './party-rules.js?v=51';
+import {DreamDefenders} from './dream-defenders.js?v=51';
 import * as THREE from '../vendor/three.module.js';
-import { PlayerModel } from './player-model.js?v=50';
-import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=50';
-import { CAMPAIGN, ARENAS } from './parkour-course.js?v=50';
+import { PlayerModel } from './player-model.js?v=51';
+import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=51';
+import { CAMPAIGN, ARENAS } from './parkour-course.js?v=51';
 const colors=['#b5a1ff','#ffbc73','#ff87ac','#81d7ff','#e9ec88'];
 export class Arcade {
   constructor(game,ui,parkour){

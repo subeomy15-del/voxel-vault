@@ -1,6 +1,6 @@
-import {controlLabel} from './controls.js?v=50';
-import { ITEMS } from './data.js?v=50';
-import { BEDWARS_BEDS, BEDWARS_BLOCKS, BEDWARS_SHOP, MODE_RULES } from './mode-rules.js?v=50';
+import {controlLabel} from './controls.js?v=51';
+import { ITEMS } from './data.js?v=51';
+import { BEDWARS_BEDS, BEDWARS_BLOCKS, BEDWARS_SHOP, MODE_RULES } from './mode-rules.js?v=51';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const number = value => Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;

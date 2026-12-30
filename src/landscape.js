@@ -1,8 +1,8 @@
-import {BIOME_DEFINITIONS as LEGACY_BIOMES} from './legacy-biomes.js?v=50';
-import {regionalTree} from './regional-trees.js?v=50';
-import { hash } from './data.js?v=50';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=50';
-import {integerHash} from './climate.js?v=50';
+import {BIOME_DEFINITIONS as LEGACY_BIOMES} from './legacy-biomes.js?v=51';
+import {regionalTree} from './regional-trees.js?v=51';
+import { hash } from './data.js?v=51';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=51';
+import {integerHash} from './climate.js?v=51';
 const blend=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 export function terrainHeight(world,x,z){
   const noise=(a,b,s)=>world.noise(a,b,s),climate=noise(x+170,z-85,160);

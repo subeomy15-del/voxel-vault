@@ -1,6 +1,6 @@
-import {controlLabel} from './controls.js?v=50';
-import { CAMPAIGN } from './parkour-course.js?v=50';
-import { formatRunTime } from './game-timer.js?v=50';
+import {controlLabel} from './controls.js?v=51';
+import { CAMPAIGN } from './parkour-course.js?v=51';
+import { formatRunTime } from './game-timer.js?v=51';
 
 export class ParkourUI {
   constructor(game,ui,parkour){

@@ -1,15 +1,15 @@
-import {installControlPanels} from '../src/control-panels.js?v=50';
+import {installControlPanels} from '../src/control-panels.js?v=51';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {expandedClimate,regionalClimate} from '../src/regional-climate.js?v=50';
-import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=50';
-import {freshState,saveState,loadState} from '../src/save.js?v=50';
-import {World} from '../src/world.js?v=50';
-import {Game} from '../src/game.js?v=50';
-import {hotbarIndex,applyLook,clearControls} from '../src/controls.js?v=50';
-import {normalizeSettings} from '../src/settings.js?v=50';
-import {MOB_VARIATIONS,validVariation,variationColor} from '../src/mob-variations.js?v=50';
-import {ENEMIES} from '../src/combat.js?v=50';
+import {expandedClimate,regionalClimate} from '../src/regional-climate.js?v=51';
+import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=51';
+import {freshState,saveState,loadState} from '../src/save.js?v=51';
+import {World} from '../src/world.js?v=51';
+import {Game} from '../src/game.js?v=51';
+import {hotbarIndex,applyLook,clearControls} from '../src/controls.js?v=51';
+import {normalizeSettings} from '../src/settings.js?v=51';
+import {MOB_VARIATIONS,validVariation,variationColor} from '../src/mob-variations.js?v=51';
+import {ENEMIES} from '../src/combat.js?v=51';
 const storage=()=>{const data=new Map();return {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};};
 test('all expanded surface biomes generate deterministically and old terrain retains its climate',()=>{
  const found=new Set();

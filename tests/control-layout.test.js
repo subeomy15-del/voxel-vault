@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=50';
-import {normalizeSettings} from '../src/settings.js?v=50';
+import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=51';
+import {normalizeSettings} from '../src/settings.js?v=51';
 
 test('standard layout is the default and translates only its own keys',()=>{
  const standard=normalizeSettings({}),vault=normalizeSettings({controlScheme:'vault'});
  assert.equal(standard.controlScheme,'standard');assert.equal(normalizeSettings({controlScheme:'bad'}).controlScheme,'standard');
- assert.equal(actionCode('ShiftLeft',standard),'ShiftLeft');assert.equal(actionCode('KeyC',standard),'KeyC');assert.equal(actionCode('KeyE',standard),'Tab');
+ assert.equal(actionCode('ShiftLeft',standard),'ShiftLeft');assert.equal(actionCode('KeyC',standard),'KeyC');assert.equal(actionCode('KeyE',standard),'KeyE');assert.equal(actionCode('F3',standard),'F2');
  assert.equal(actionCode('KeyW',standard),'KeyW');assert.equal(actionCode('constructor',standard),'constructor');
  for(const key of ['ShiftLeft','ControlLeft','KeyE'])assert.equal(actionCode(key,vault),key);
  assert.equal(controlLabel('crouch',standard),'C');assert.equal(controlLabel('sprint',vault),'Shift');

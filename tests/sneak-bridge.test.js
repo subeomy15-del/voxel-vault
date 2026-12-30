@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Game} from '../src/game.js?v=50';
+import {Game} from '../src/game.js?v=51';
 const bridge=(yaw,keys,dt)=>{
   const blocks=new Map();for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)blocks.set(`${x},0,${z}`,'stone');
   const get=(x,y,z)=>blocks.get(`${x},${y},${z}`)??null;

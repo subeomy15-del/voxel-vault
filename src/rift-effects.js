@@ -1,9 +1,9 @@
-import { NETHER_END } from './nether.js?v=50';
+import { NETHER_END } from './nether.js?v=51';
 import * as THREE from '../vendor/three.module.js';
-import { OUTPOSTS } from './expeditions.js?v=50';
-import { RIFT_ANCHORS } from './realms.js?v=50';
-import { hash } from './data.js?v=50';
-import { DRAGON_TOWERS } from './dragon.js?v=50';
+import { OUTPOSTS } from './expeditions.js?v=51';
+import { RIFT_ANCHORS } from './realms.js?v=51';
+import { hash } from './data.js?v=51';
+import { DRAGON_TOWERS } from './dragon.js?v=51';
 export class RiftEffects {
   constructor(r){
     this.r=r;this.root=new THREE.Group();r.scene.add(this.root);this.epoch=-1;this.time={value:0};this.markers=[];

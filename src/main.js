@@ -1,27 +1,27 @@
-import {installDeveloperTools} from './developer-tools.js?v=50';
-import { Arcade } from './arcade.js?v=50';
-import { TowerUI } from './tower-ui.js?v=50';
-import {potionFor} from './potions.js?v=50';
-import {installWorldDebug} from './world-debug.js?v=50';
-import {openDurableStorage} from './durable-storage.js?v=50';
-import {showStartupFailure} from './startup-errors.js?v=50';
-import { MultiplayerModes } from './multiplayer-modes.js?v=50';
-import { Parkour } from './parkour.js?v=50';
-import { ParkourUI } from './parkour-ui.js?v=50';
-import { ParkourView } from './parkour-view.js?v=50';
-import { movementInput,releaseJump } from './movement.js?v=50';
-import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=50';
-import { installControlPanels } from './control-panels.js?v=50';
-import { Multiplayer } from './multiplayer.js?v=50';
-import { MultiplayerUI } from './multiplayer-ui.js?v=50';
-import { MultiplayerPlayers } from './multiplayer-players.js?v=50';
-import { FieldGoals } from './field-goals.js?v=50';
-import { ITEMS,BLOCKS } from './data.js?v=50';
-import { Renderer } from './render.js?v=50';
-import { Game } from './game.js?v=50';
-import { Audio } from './audio.js?v=50';
-import { UI } from './ui.js?v=50';
-import { loadSettings,saveSettings } from './save.js?v=50';
+import {installDeveloperTools} from './developer-tools.js?v=51';
+import { Arcade } from './arcade.js?v=51';
+import { TowerUI } from './tower-ui.js?v=51';
+import {potionFor} from './potions.js?v=51';
+import {installWorldDebug} from './world-debug.js?v=51';
+import {openDurableStorage} from './durable-storage.js?v=51';
+import {showStartupFailure} from './startup-errors.js?v=51';
+import { MultiplayerModes } from './multiplayer-modes.js?v=51';
+import { Parkour } from './parkour.js?v=51';
+import { ParkourUI } from './parkour-ui.js?v=51';
+import { ParkourView } from './parkour-view.js?v=51';
+import { movementInput,releaseJump } from './movement.js?v=51';
+import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=51';
+import { installControlPanels } from './control-panels.js?v=51';
+import { Multiplayer } from './multiplayer.js?v=51';
+import { MultiplayerUI } from './multiplayer-ui.js?v=51';
+import { MultiplayerPlayers } from './multiplayer-players.js?v=51';
+import { FieldGoals } from './field-goals.js?v=51';
+import { ITEMS,BLOCKS } from './data.js?v=51';
+import { Renderer } from './render.js?v=51';
+import { Game } from './game.js?v=51';
+import { Audio } from './audio.js?v=51';
+import { UI } from './ui.js?v=51';
+import { loadSettings,saveSettings } from './save.js?v=51';
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
 export const settings=loadSettings(storage);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){settings.bobbing=false;settings.cameraEffects=false;}
@@ -38,14 +38,13 @@ try{
   towerUI=new TowerUI(game,ui,parkour,multiplayerUI);
   installControlPanels(game,ui,multiplayer);
   installDeveloperTools(game,ui,multiplayer);
-  const canvas=renderer.renderer.domElement;const use=()=>{if(game.interact()===true){game.placeHeld=true;game.placeTimer=game.crouching?.08:.3;}};let dragging=false,lastTouch=null,lastSpace=0,expectedUnlock=false;
+  const canvas=renderer.renderer.domElement;const use=()=>{const result=game.interact();/* A failed first block still counts as holding, so bridging can start before the edge. */if(result===true||(result===false&&ITEMS[game.held]?.place)){game.placeHeld=true;game.placeTimer=game.crouching?.08:.3;}};let dragging=false,lastTouch=null,lastSpace=0,expectedUnlock=false;
   const open=screen=>{if(game.screen===screen){ui.resume();return;}game.pause(screen);ui.render();};
   // Event fields are read-only, so handlers receive the translated action code instead.
   const translated=e=>({code:actionCode(e.code,settings),target:e.target,repeat:e.repeat,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,preventDefault:()=>e.preventDefault()});
   addEventListener('keydown',event=>{const e=translated(event);
     if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(game.screen==='multiplayer'||game.screen?.startsWith('match-'))return;
     if(e.code==='Tab'&&game.screen){if(['inventory','craft','enchant'].includes(game.screen)&&!e.shiftKey){e.preventDefault();ui.resume();}return;}
-    if(event.code==='KeyE'&&event.repeat)return;
     if(['F1','F3'].includes(event.code))event.preventDefault();
     if(e.code==='HideInterface'){if(!e.repeat&&!game.screen)document.body.classList.toggle('hide-game-ui');return;}
     if(game.screen==='inventory'&&isStandard(settings)&&!e.repeat){const slot=hotbarIndex(e.code),item=document.querySelector('.pack-slot:hover')?.dataset.item;if(slot>=0&&item&&slot<game.state.bar.length){const from=game.state.bar.indexOf(item);game.assignHotbar(item,slot,from<0?null:from);ui.refreshItems();return;}}
@@ -55,7 +54,7 @@ try{
     if(game.screen==='towers'&&e.code==='Escape'){ui.action('menu');return;}
     if(e.code==='F4'&&!game.screen){document.body.classList.add('hide-game-ui');return;}
     if(game.screen==='parkour-results'||game.screen==='arcade-results'){if(e.code==='Escape')ui.action('menu');return;}
-    if(game.screen==='dream-shop'&&(['Escape','KeyB'].includes(e.code)||event.code==='KeyE')){if(!e.repeat)ui.resume();return;}
+    if(game.screen==='dream-shop'&&['Escape','KeyB','Tab'].includes(e.code)){if(!e.repeat)ui.resume();return;}
     if(e.code==='Escape'){if(game.screen==='menu')return;if(game.screen==='death'||game.screen==='victory')return;if(game.screen){if(['settings','help','controls','credits'].includes(game.screen))ui.action('back');else ui.resume();}else{game.pause();ui.render();}return;}
     if(!game.screen&&e.ctrlKey&&['KeyW','KeyA','KeyS','KeyD','Space'].includes(e.code))e.preventDefault();
     if(e.repeat)return;
@@ -65,11 +64,12 @@ try{
     if(panels[e.code]&&(!game.screen||game.screen===panels[e.code])){open(panels[e.code]);return;}
     if(e.code==='KeyH'&&(!game.screen||game.screen==='inventory')){game.useFirecracker();ui.refreshItems();return;}
     if(game.screen)return;if(e.code==='KeyP'||e.code==='F5'){ui.action('camera');return;}sprintTap(game,e.code,true,performance.now(),settings);movementInput(game,e.code,true);
-    if(arcade.dream.active&&(e.code==='KeyB'||event.code==='KeyE')){arcade.dream.openShop();return;}
+    if(arcade.dream.active&&e.code==='KeyB'){arcade.dream.openShop();return;}
     if(arcade.active&&e.code==='KeyR'){arcade.dash();return;}
     if(parkour.active&&!arcade.active&&e.code==='KeyR'){parkour.resetToCheckpoint();return;}
     const slot=hotbarIndex(e.code);if(slot>=0&&slot<game.state.bar.length)game.select(slot);
     if(e.code==='Space'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Taking the scenic route':'Back on solid ground',game.flying?'Space to rise · Crouch to descend':'');}lastSpace=performance.now();game.jump();}
+    if(arcade.dream.active&&e.code==='KeyE'){use();return;}
     if(parkour.active)return;
     if(e.code==='KeyY'&&multiplayer.active)multiplayer.ping().catch(error=>game.toast('Could not send ping',error.message));if(e.code==='KeyL')game.toggleGlide();if(e.code==='KeyR')game.dash();if(e.code==='KeyT')game.rotateBuilding();if(e.code==='KeyE')use();if(e.code==='KeyB'){ui.catalogue=true;open('inventory');}if(e.code==='KeyF'){if(potionFor(game.held))game.drink(game.held);else game.eatAvailable();}if(e.code==='KeyQ')game.dropHeld(isStandard(settings)?e.ctrlKey:e.shiftKey);
   });

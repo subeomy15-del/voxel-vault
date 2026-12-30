@@ -1,7 +1,7 @@
-import {DEVELOPER_CODE} from './developer-tools.js?v=50';
-import { freshState } from './save.js?v=50';
-import { ITEMS, BLOCKS } from './data.js?v=50';
-import { MODE_RULES } from './mode-rules.js?v=50';
+import {DEVELOPER_CODE} from './developer-tools.js?v=51';
+import { freshState } from './save.js?v=51';
+import { ITEMS, BLOCKS } from './data.js?v=51';
+import { MODE_RULES } from './mode-rules.js?v=51';
 
 const dimensions = ['overworld', 'nether', 'ender'];
 const emptyEdits = () => Object.fromEntries(dimensions.map(d => [d, new Map()]));

@@ -1,6 +1,6 @@
 // Original Voxel Vault icon set. Every item is drawn here in one style: chunky
 // shapes, two-tone shading, a top-left highlight and a dark sticker outline.
-import {ITEMS,BLOCKS} from './data.js?v=50';
+import {ITEMS,BLOCKS} from './data.js?v=51';
 const INK='#1c2748';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 function toHsl(hex){

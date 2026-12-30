@@ -14,7 +14,7 @@ The home screen, HUD, block textures and all item icons were redrawn in one orig
 
 ## Standard controls
 
-WASD moves, Space jumps, **C** crouches, **Shift** or a double-tap of **W** runs, **E** opens the inventory, **Q** drops an item, right click uses or places, and middle click picks a block. Hover an inventory item and press 1–9 to move it to that hotbar slot. F1 hides the interface, F3 shows performance and F5 changes the camera. Settings → Gameplay → Control layout restores the previous Voxel Vault keys. To bridge, hold C at an edge, walk backwards and hold right click.
+WASD moves, Space jumps, **C** crouches, **Shift** or a double-tap of **W** runs, **E** or right click uses or places, **Tab** opens the inventory, **Q** drops an item, and middle click picks a block. Hover an inventory item and press 1–9 to move it to that hotbar slot. F1 hides the interface, F3 shows performance and F5 changes the camera. Settings → Gameplay → Control layout restores the previous Voxel Vault keys. To bridge, hold C at an edge, walk backwards and hold E or right click.
 
 ## Living Earth atmosphere
 

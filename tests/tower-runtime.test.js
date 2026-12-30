@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TowerRuntime, gateIsOpen, touchesSweeper } from '../src/tower-runtime.js?v=50';
-import { movePlayer, requestJump } from '../src/movement.js?v=50';
+import { TowerRuntime, gateIsOpen, touchesSweeper } from '../src/tower-runtime.js?v=51';
+import { movePlayer, requestJump } from '../src/movement.js?v=51';
 
 function harness(dynamics, floor = []) {
   const base = new Map(floor), edits = new Map();

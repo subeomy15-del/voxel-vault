@@ -2,13 +2,13 @@
 // so movement and interaction code does not depend on the selected layout.
 export const CROUCH_KEYS = Object.freeze(['ControlLeft','ControlRight','KeyC','CapsLock','Backslash','IntlBackslash','KeyX']);
 const STANDARD_KEYS = Object.freeze({
- KeyE:'Tab',F1:'HideInterface',F3:'F2'
+ F1:'HideInterface',F3:'F2'
 });
 export const isStandard = settings => settings?.controlScheme !== 'vault';
 export function actionCode(code, settings) { return isStandard(settings) && Object.hasOwn(STANDARD_KEYS,code) ? STANDARD_KEYS[code] : code; }
 export function controlLabel(action, settings) {
  const standard=isStandard(settings);
- return {sprint:'Shift',crouch:standard?'C':'Ctrl',inventory:standard?'E':'Tab'}[action];
+ return {sprint:'Shift',crouch:standard?'C':'Ctrl',inventory:'Tab'}[action];
 }
 /** A second W press within this window starts a sprint that lasts until W is released. */
 export function sprintTap(game, code, pressed, now, settings) {
@@ -28,8 +28,8 @@ const COMMON_ROWS = [
 ];
 export function controlRows(settings) {
  const own=isStandard(settings)?[
-  ['WASD','Move'],['Mouse','Look'],['Space','Jump · swim up · fly up'],['C','Crouch · fly down · bridge: walk backwards and hold right click'],
-  ['Shift / double-tap W','Run'],['E','Inventory & crafting · E again to close'],
+  ['WASD','Move'],['Mouse','Look'],['Space','Jump · swim up · fly up'],['C','Crouch · fly down · bridge: walk backwards and hold E or right click'],
+  ['Shift / double-tap W','Run'],['E','Place / use (same as right click)'],['Tab','Inventory & crafting · Tab again to close'],
   ['1–9 over an item','Move it to that hotbar slot'],['Q / Ctrl + Q','Drop one / stack (solo)'],
   ['F1','Hide interface'],['F3','Performance display']
  ]:[

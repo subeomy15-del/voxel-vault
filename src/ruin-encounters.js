@@ -1,7 +1,7 @@
-import {ENEMIES} from './combat.js?v=50';
-import {integerHash} from './climate.js?v=50';
-import {STRUCTURE_TYPES,transform} from './structure-templates.js?v=50';
-import {biomeEnemy} from './biome-ecology.js?v=50';
+import {ENEMIES} from './combat.js?v=51';
+import {integerHash} from './climate.js?v=51';
+import {STRUCTURE_TYPES,transform} from './structure-templates.js?v=51';
+import {biomeEnemy} from './biome-ecology.js?v=51';
 export function tickRuinEncounters(g,dt){
  if(g.world.terrain<8||g.state.dimension!=='overworld'||g.creative||g.multiplayer?.active)return;
  g.ruinTimer=(g.ruinTimer||0)-dt;if(g.ruinTimer>0)return;g.ruinTimer=1;
