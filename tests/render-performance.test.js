@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
-import { CameraMotion } from '../src/camera-motion.js?v=48';
-import { FrameBudget, renderOptions } from '../src/render-performance.js?v=48';
-import { ParticlePool } from '../src/particles.js?v=48';
-import { MovementEffects } from '../src/movement-effects.js?v=48';
-import { World } from '../src/world.js?v=48';
-import { meshChunk } from '../src/mesh.js?v=48';
+import { CameraMotion } from '../src/camera-motion.js?v=49';
+import { FrameBudget, renderOptions } from '../src/render-performance.js?v=49';
+import { ParticlePool } from '../src/particles.js?v=49';
+import { MovementEffects } from '../src/movement-effects.js?v=49';
+import { World } from '../src/world.js?v=49';
+import { meshChunk } from '../src/mesh.js?v=49';
 
 test('render settings respect explicit custom fields and clamp expensive ranges', () => {
   const settings = renderOptions({ quality: 'custom', renderDistance: 50, fov: 140, shadows: false, ambientOcclusion: false, particles: 'off', antialias: false, cameraEffects: false });

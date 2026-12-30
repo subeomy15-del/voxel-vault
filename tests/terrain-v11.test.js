@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coordinateHash} from '../src/coordinate-hash.js?v=48';
-import {continentalClimate,CAVE_REGIONS} from '../src/terrain-v11.js?v=48';
-import {World} from '../src/world.js?v=48';
-import {BIOME_DEFINITIONS,normalizeBiomeId} from '../src/biome-registry.js?v=48';
-import {BLOCKS} from '../src/data.js?v=48';
-import {regionalTree} from '../src/regional-trees.js?v=48';
+import {coordinateHash} from '../src/coordinate-hash.js?v=49';
+import {continentalClimate,CAVE_REGIONS} from '../src/terrain-v11.js?v=49';
+import {World} from '../src/world.js?v=49';
+import {BIOME_DEFINITIONS,normalizeBiomeId} from '../src/biome-registry.js?v=49';
+import {BLOCKS} from '../src/data.js?v=49';
+import {regionalTree} from '../src/regional-trees.js?v=49';
 
 test('coordinate hashes use high words, seed and signs instead of repeating every 2^32',()=>{
  const samples=[];for(const x of[-(2**40),-(2**32),-1,0,1,2**32,2**40])for(const z of[-(2**32),0,2**32])samples.push(coordinateHash(x,z,42));

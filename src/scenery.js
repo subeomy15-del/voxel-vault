@@ -1,17 +1,17 @@
-import {SkyLife} from './sky-life.js?v=48';
-import {weatherAt,localConditions} from './weather.js?v=48';
-import {WeatherView} from './weather-view.js?v=48';
-import {habitatInstances} from './visual-habitat.js?v=48';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=48';
-import {BIOME_DETAIL} from './biome-detail.js?v=48';
-import {ATMOSPHERES} from './atmosphere-profiles.js?v=48';
+import {SkyLife} from './sky-life.js?v=49';
+import {weatherAt,localConditions} from './weather.js?v=49';
+import {WeatherView} from './weather-view.js?v=49';
+import {habitatInstances} from './visual-habitat.js?v=49';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=49';
+import {BIOME_DETAIL} from './biome-detail.js?v=49';
+import {ATMOSPHERES} from './atmosphere-profiles.js?v=49';
 import * as THREE from '../vendor/three.module.js';
-import { hash } from './data.js?v=48';
+import { hash } from './data.js?v=49';
 export class Scenery {
   constructor(renderer){
     this.atmospheres=Object.fromEntries(Object.entries(ATMOSPHERES).map(([id,p])=>[id,Object.fromEntries(Object.entries(p).map(([k,color])=>[k,new THREE.Color(color)]))]));this.targetZenith=new THREE.Color();this.targetHorizon=new THREE.Color();
     this.skyLife=new SkyLife(renderer);this.weatherView=new WeatherView(renderer);this.owner=renderer;this.time={value:0};this.wind={value:1};
-    this.palette=Object.fromEntries(Object.entries({day:'#6aa6cf',horizon:'#c4d8df',dusk:'#edaa79',cloud:'#f6f0dd',cave:'#162128',sun:'#fff0d2',sunset:'#dfbfab'}).map(([key,color])=>[key,new THREE.Color(color)]));
+    this.palette=Object.fromEntries(Object.entries({day:'#3da9f5',horizon:'#bfe9ff',dusk:'#edaa79',cloud:'#f6f0dd',cave:'#162128',sun:'#fff0d2',sunset:'#dfbfab'}).map(([key,color])=>[key,new THREE.Color(color)]));
     this.skyUniforms={sunDirection:{value:new THREE.Vector3(-.5,.8,.3)},zenith:{value:new THREE.Color('#6eabcb')},horizon:{value:new THREE.Color('#d6dbca')},night:{value:0},rift:{value:0},cloudCover:{value:.35},time:this.time};
     const skyMaterial=new THREE.ShaderMaterial({uniforms:this.skyUniforms,side:THREE.BackSide,depthWrite:false,
       vertexShader:'varying vec3 vSky;void main(){vSky=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',

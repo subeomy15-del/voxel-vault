@@ -1,9 +1,9 @@
-import {installExploration} from './exploration-content.js?v=48';
-import {installAltars} from './infusion-registry.js?v=48';
-import {installPotions} from './potion-content.js?v=48';
-import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=48';
-import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=48';
-import { installContent } from './badlands-content.js?v=48';
+import {installExploration} from './exploration-content.js?v=49';
+import {installAltars} from './infusion-registry.js?v=49';
+import {installPotions} from './potion-content.js?v=49';
+import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=49';
+import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=49';
+import { installContent } from './badlands-content.js?v=49';
 export const VERSION = 2;
 export const BLOCKS = {
   grass: { name: 'Grass block', color: '#6c944f', solid: true, hardness: .65 },
@@ -58,7 +58,7 @@ const extraBlocks = {
   gravel:['Gravel','#96958c',.6],cobblestone:['Cobblestone','#8a938e',1.4],sandstone:['Sandstone','#d6bf8f',1.2],
   marble:['Marble','#d3d7cc',1.6],polished_marble:['Polished marble','#e0e3d7',1.5],basalt:['Basalt','#505c62',1.9],
   copper_block:['Copper panels','#b98163',1.8],iron_block:['Iron panels','#b6c4c6',2],gold_block:['Gold panels','#d9b85e',2],
-  white_wool:['Ivory fabric','#ece5d1',.5],blue_wool:['Indigo fabric','#627a99',.5],green_wool:['Sage fabric','#82977a',.5],red_wool:['Rust fabric','#b17563',.5],
+  white_wool:['Ivory fabric','#ece5d1',.5],blue_wool:['Indigo fabric','#3f8fe8',.5],green_wool:['Sage fabric','#4fc35f',.5],red_wool:['Rust fabric','#e8455f',.5],
   bookshelf:['Bookshelf','#927049',1],campfire:['Campfire','#d99750',.6],hedge:['Trimmed hedge','#597b4a',.4],
   farmland:['Garden soil','#68513d',.6],fern:['Fern','#789658',.15],flower_red:['Wild poppy','#ca7965',.15],flower_blue:['Cornflower','#899fc9',.15],
   mushroom:['Woodland mushroom','#b3977a',.2],wheat_crop:['Ripe wheat','#c9b273',.2],wheat_sprout:['Wheat seedling','#89a166',.15],

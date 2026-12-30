@@ -1,27 +1,27 @@
-import {installDeveloperTools} from './developer-tools.js?v=48';
-import { Arcade } from './arcade.js?v=48';
-import { TowerUI } from './tower-ui.js?v=48';
-import {potionFor} from './potions.js?v=48';
-import {installWorldDebug} from './world-debug.js?v=48';
-import {openDurableStorage} from './durable-storage.js?v=48';
-import {showStartupFailure} from './startup-errors.js?v=48';
-import { MultiplayerModes } from './multiplayer-modes.js?v=48';
-import { Parkour } from './parkour.js?v=48';
-import { ParkourUI } from './parkour-ui.js?v=48';
-import { ParkourView } from './parkour-view.js?v=48';
-import { movementInput,releaseJump } from './movement.js?v=48';
-import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=48';
-import { installControlPanels } from './control-panels.js?v=48';
-import { Multiplayer } from './multiplayer.js?v=48';
-import { MultiplayerUI } from './multiplayer-ui.js?v=48';
-import { MultiplayerPlayers } from './multiplayer-players.js?v=48';
-import { FieldGoals } from './field-goals.js?v=48';
-import { ITEMS,BLOCKS } from './data.js?v=48';
-import { Renderer } from './render.js?v=48';
-import { Game } from './game.js?v=48';
-import { Audio } from './audio.js?v=48';
-import { UI } from './ui.js?v=48';
-import { loadSettings,saveSettings } from './save.js?v=48';
+import {installDeveloperTools} from './developer-tools.js?v=49';
+import { Arcade } from './arcade.js?v=49';
+import { TowerUI } from './tower-ui.js?v=49';
+import {potionFor} from './potions.js?v=49';
+import {installWorldDebug} from './world-debug.js?v=49';
+import {openDurableStorage} from './durable-storage.js?v=49';
+import {showStartupFailure} from './startup-errors.js?v=49';
+import { MultiplayerModes } from './multiplayer-modes.js?v=49';
+import { Parkour } from './parkour.js?v=49';
+import { ParkourUI } from './parkour-ui.js?v=49';
+import { ParkourView } from './parkour-view.js?v=49';
+import { movementInput,releaseJump } from './movement.js?v=49';
+import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=49';
+import { installControlPanels } from './control-panels.js?v=49';
+import { Multiplayer } from './multiplayer.js?v=49';
+import { MultiplayerUI } from './multiplayer-ui.js?v=49';
+import { MultiplayerPlayers } from './multiplayer-players.js?v=49';
+import { FieldGoals } from './field-goals.js?v=49';
+import { ITEMS,BLOCKS } from './data.js?v=49';
+import { Renderer } from './render.js?v=49';
+import { Game } from './game.js?v=49';
+import { Audio } from './audio.js?v=49';
+import { UI } from './ui.js?v=49';
+import { loadSettings,saveSettings } from './save.js?v=49';
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
 export const settings=loadSettings(storage);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){settings.bobbing=false;settings.cameraEffects=false;}
@@ -51,9 +51,11 @@ try{
     if(game.screen==='inventory'&&isStandard(settings)&&!e.repeat){const slot=hotbarIndex(e.code),item=document.querySelector('.pack-slot:hover')?.dataset.item;if(slot>=0&&item&&slot<game.state.bar.length){const from=game.state.bar.indexOf(item);game.assignHotbar(item,slot,from<0?null:from);ui.refreshItems();return;}}
     if(['F2','F3','F4','F5','Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
     if(['F2','F3'].includes(e.code)&&!e.repeat){settings.debugFPS=!settings.debugFPS;saveSettings(storage,settings);renderer.applySettings?.(settings);return;}
+    if(game.screen==='dream-shop'&&/^Digit[1-9]$/.test(e.code)&&!e.repeat){arcade.dream.buyIndex(hotbarIndex(e.code));return;}
     if(game.screen==='towers'&&e.code==='Escape'){ui.action('menu');return;}
     if(e.code==='F4'&&!game.screen){document.body.classList.add('hide-game-ui');return;}
     if(game.screen==='parkour-results'||game.screen==='arcade-results'){if(e.code==='Escape')ui.action('menu');return;}
+    if(game.screen==='dream-shop'&&(['Escape','KeyB'].includes(e.code)||event.code==='KeyE')){if(!e.repeat)ui.resume();return;}
     if(e.code==='Escape'){if(game.screen==='menu')return;if(game.screen==='death'||game.screen==='victory')return;if(game.screen){if(['settings','help','controls','credits'].includes(game.screen))ui.action('back');else ui.resume();}else{game.pause();ui.render();}return;}
     if(!game.screen&&e.ctrlKey&&['KeyW','KeyA','KeyS','KeyD','Space'].includes(e.code))e.preventDefault();
     if(e.repeat)return;
@@ -63,6 +65,7 @@ try{
     if(panels[e.code]&&(!game.screen||game.screen===panels[e.code])){open(panels[e.code]);return;}
     if(e.code==='KeyH'&&(!game.screen||game.screen==='inventory')){game.useFirecracker();ui.refreshItems();return;}
     if(game.screen)return;if(e.code==='KeyP'||e.code==='F5'){ui.action('camera');return;}sprintTap(game,e.code,true,performance.now(),settings);movementInput(game,e.code,true);
+    if(arcade.dream.active&&(e.code==='KeyB'||event.code==='KeyE')){arcade.dream.openShop();return;}
     if(arcade.active&&e.code==='KeyR'){arcade.dash();return;}
     if(parkour.active&&!arcade.active&&e.code==='KeyR'){parkour.resetToCheckpoint();return;}
     const slot=hotbarIndex(e.code);if(slot>=0&&slot<game.state.bar.length)game.select(slot);
@@ -75,7 +78,7 @@ try{
   document.addEventListener('visibilitychange',()=>{if(document.hidden){game.save();storage.flush?.();if(!game.screen){game.pause();ui.render();}}});
   document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!game.screen&&!expectedUnlock){game.pause();ui.render();}expectedUnlock=false;});
   addEventListener('mousemove',e=>{if(game.screen)return;if(document.pointerLockElement===canvas||dragging)applyLook(game,e.movementX,e.movementY,settings.sensitivity);});
-  const pickBlock=()=>{if(!game.target)return;const name=BLOCKS[game.target.type]?.drop||game.target.type;if(!game.creative&&!(game.state.inv[name]>0))return;if(!game.state.inv[name])game.add(name,999);game.equip(name);};
+  const pickBlock=()=>{if(!game.target||parkour.active)return;const name=BLOCKS[game.target.type]?.drop||game.target.type;if(!game.creative&&!(game.state.inv[name]>0))return;if(!game.state.inv[name])game.add(name,999);game.equip(name);};
   canvas.addEventListener('pointerdown',e=>{
     if(game.screen)return;game.audio.start();if(e.pointerType==='touch'){lastTouch={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;}
     if(e.button===0&&e.altKey&&game.creative){e.preventDefault();pickBlock();return;}

@@ -1,5 +1,5 @@
-import {VERSION,BLOCKS,ITEMS} from './data.js?v=48';
-import {loadState,slotKey} from './save.js?v=48';
+import {VERSION,BLOCKS,ITEMS} from './data.js?v=49';
+import {loadState,slotKey} from './save.js?v=49';
 export const BACKUP_VERSION=1;
 export function exportWorld(state){return JSON.stringify({format:'voxel-vault-world',backupVersion:BACKUP_VERSION,exportedAt:new Date().toISOString(),state});}
 export function parseWorldBackup(text){

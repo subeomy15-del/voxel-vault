@@ -1,11 +1,12 @@
-import {controlLabel} from './controls.js?v=48';
-import {developerFlag} from './developer-tools.js?v=48';
-import {PartyView} from './party-view.js?v=48';
-import {partyDash,partyObjective} from './party-rules.js?v=48';
+import {controlLabel} from './controls.js?v=49';
+import {developerFlag} from './developer-tools.js?v=49';
+import {PartyView} from './party-view.js?v=49';
+import {partyDash,partyObjective} from './party-rules.js?v=49';
+import {DreamDefenders} from './dream-defenders.js?v=49';
 import * as THREE from '../vendor/three.module.js';
-import { PlayerModel } from './player-model.js?v=48';
-import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=48';
-import { CAMPAIGN, ARENAS } from './parkour-course.js?v=48';
+import { PlayerModel } from './player-model.js?v=49';
+import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=49';
+import { CAMPAIGN, ARENAS } from './parkour-course.js?v=49';
 const colors=['#b5a1ff','#ffbc73','#ff87ac','#81d7ff','#e9ec88'];
 export class Arcade {
   constructor(game,ui,parkour){
@@ -13,8 +14,10 @@ export class Arcade {
     this.root=new THREE.Group();this.r.scene.add(this.root);
     this.hud=document.createElement('aside');this.hud.id='arcade-hud';this.hud.hidden=true;document.querySelector('#hud').append(this.hud);
     this.labels=document.createElement('div');this.labels.className='crew-nameplates';document.body.append(this.labels);
+    this.dream=new DreamDefenders(this);
     const action=ui.action.bind(ui),render=ui.render.bind(ui);
     ui.action=(name,button)=>{
+      if(this.dream.action(name,button))return;
       if(name==='arcade-dash'){this.dash();return;}
       if(name==='arcade-random'){const choices=ARCADE_MODES.filter(m=>m.id!==this.round?.mode.id);this.start(choices[Math.floor(Math.random()*choices.length)].id);return;}
       if(name==='arcade-play'){this.start(button?.dataset.mode||this.round?.mode.id);return;}
@@ -28,6 +31,7 @@ export class Arcade {
   }
   start(id){
     if(this.game.multiplayer?.room){this.game.screen='multiplayer';this.ui.render();return false;}
+    if(id==='dream-defenders')return this.dream.start();
     if(!ARCADE_MODES.some(m=>m.id===id))return false;
     this.clear();this.active=false;
     if(!this.parkour.start(ARENAS[id].id))return false;
@@ -42,11 +46,11 @@ export class Arcade {
     }
     this.game.events=this.game.events.filter(e=>e.type!=='toast');this.game.audio.start();document.querySelector('#toasts').replaceChildren();this.ui.resume();return true;
   }
-  clear(){for(const {model,label} of this.models){this.r.disposeGroup(model.group);label.remove();}this.models=[];for(const child of [...this.root.children])this.r.disposeGroup(child);this.root.clear();}
+  clear(){this.dream.stop();for(const {model,label} of this.models){this.r.disposeGroup(model.group);label.remove();}this.models=[];for(const child of [...this.root.children])this.r.disposeGroup(child);this.root.clear();}
   leave(){this.active=false;this.clear();this.hud.hidden=true;this.parkour.leave();document.body.classList.remove('arcade-active');}
   dash(){if(!this.active||this.game.screen||!this.round.mode.party)return false;return partyDash(this.round,this.round.players[0],this.game.direction());}
   attack(){
-    if(!this.active||this.game.screen)return false;
+    if(!this.active||this.game.screen)return false;if(this.dream.active)return this.dream.attack();
     const g=this.game,p=this.round.players[0];
     if(this.round.mode.id==='spleef'){
       const hit=g.world.raycast({x:g.pos.x,y:g.pos.y+1.4,z:g.pos.z},g.direction(),4.5);
@@ -58,7 +62,7 @@ export class Arcade {
     return true;
   }
   update(dt){
-    if(!this.active||this.game.screen)return;
+    if(!this.active||this.game.screen)return;if(this.dream.active){this.dream.update(dt);return;}
     const g=this.game,p=this.round.players[0];p.developerGod=developerFlag(g,'god');if(p.developerGod){p.hp=20;p.lives=3;p.invulnerable=1;if(g.pos.y<5){g.pos={x:.5,y:13,z:9.5};g.velocity=0;p.vy=0;}}if(p.alive){p.x=g.pos.x;p.y=g.pos.y;p.z=g.pos.z;}
     this.round.update(dt);
     if(p.alive){g.pos.x=p.x;g.pos.z=p.z;}
@@ -85,8 +89,8 @@ export class Arcade {
     this.hud.hidden=!this.active||!!this.game.screen;if(!this.active)return;
     const round=this.round,g=this.game;this.partyView?.update(g.screen?0:dt);
     for(const [i,{model,label}]of this.models.entries()){
-      const p=round.players[i+1];model.update({pos:p,yaw:p.yaw,pitch:0,moving:!!p.target,grounded:p.y>=13,walk:p.walk,state:{armorParts:{}},held:round.mode.id==='sky-battle'?'wood_sword':''},p.alive);
-      model.shirt.material.color.set(round.mode.id==='block-soccer'?(p.team===0?'#79f5cb':'#b5a1ff'):p.infected?'#9deb72':colors[i]);
+      const p=round.players[i+1];model.update({pos:p,yaw:p.yaw,pitch:0,moving:!!p.target,grounded:p.y>=13,walk:p.walk,state:{armorParts:{}},held:this.dream.active?this.dream.heldBy(p):round.mode.id==='sky-battle'?'wood_sword':''},p.alive);
+      model.shirt.material.color.set(this.dream.active?round.teams[p.team].color:round.mode.id==='block-soccer'?(p.team===0?'#79f5cb':'#b5a1ff'):p.infected?'#9deb72':colors[i]);
       const point=!g.screen&&p.alive?this.r.screenPoint(p.x,p.y+2.2,p.z):null;label.hidden=!point||point.x<0||point.x>1||point.y<0||point.y>1;
       if(!label.hidden){label.style.left=point.x*100+'%';label.style.top=point.y*100+'%';label.textContent=p.name+(round.mode.id==='bomb-tag'&&round.holder===p.id?' · BOMB!':p.infected?' · INFECTED':'');}
     }
@@ -94,7 +98,7 @@ export class Arcade {
     this.hudTimer=(this.hudTimer||0)+dt;if(this.hudTimer>.1){this.hudTimer=0;this.renderHud();}
   }
   renderHud(){
-    if(!this.active)return;const r=this.round,p=r.players[0],left=Math.ceil(r.mode.duration-r.elapsed);
+    if(!this.active)return;if(this.dream.active){this.dream.renderHud();return;}const r=this.round,p=r.players[0],left=Math.ceil(r.mode.duration-r.elapsed);
     const objective=r.mode.party?partyObjective(r):r.mode.id==='color-drop'?`${TILE_COLORS[r.color]} · ${r.elapsed%8<5?'tiles drop in '+Math.ceil(5-r.elapsed%8)+'s':'STAY ON THIS COLOR'}`:r.mode.id==='infection'?(p.infected?'INFECTED · Click to tag survivors':'SURVIVOR · Keep away from the infected'):r.mode.id==='sky-battle'?`Health ${p.hp}/20 · Click to strike`:r.mode.id==='spleef'?'Aim down + click to break a tile':r.mode.description;
     this.hud.innerHTML=`<div class="arcade-clock"><small>${r.mode.name.toUpperCase()}</small><b>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b><span>${r.players.filter(p=>p.alive).length} active · 5 AI</span></div><div class="arcade-objective ${r.mode.id==='redlight-rush'?'light-'+r.light.toLowerCase():''}">${objective}</div>${r.noticeUntil>r.elapsed?`<div class="party-announcement">${r.notice}</div>`:''}<div class="arcade-scores"><small>LEADERBOARD</small>${r.standings().map((p,i)=>`<div class="${p.bot?'':'is-you'}"><span>${i+1}. ${p.name}${p.alive?'':' · OUT'}</span><b>${Math.floor(p.score)}</b></div>`).join('')}</div>${r.countdown>0?`<div class="arcade-countdown"><b>${Math.ceil(r.countdown)}</b><span>Get ready · ${r.mode.name}</span></div>`:!p.alive&&!r.ended?`<div class="arcade-countdown"><b>${Math.ceil(p.respawn)}</b><span>Respawning</span></div>`:''}${r.mode.party?`<button class="party-dash" data-action="arcade-dash" ${r.elapsed<p.dashReady||r.countdown>0?'disabled':''}><b>ϟ DASH</b><small>${r.elapsed<p.dashReady?(p.dashReady-r.elapsed).toFixed(1)+'s':'R · TAP'}</small></button>`:''}<div class="arcade-controls">WASD move · Space jump · ${controlLabel('sprint',this.ui.settings)} sprint · Click action${r.mode.party?' · R dash':''} · Esc pause</div>`;
   }
@@ -111,6 +115,7 @@ export class Arcade {
     }
     if(!this.active){this.hud.hidden=true;return;}
     if(g.screen==='pause')this.ui.overlay.innerHTML=this.ui.frame('Take a breather.',this.round.mode.name.toUpperCase(),`<p class="muted">The entire round, including AI players, is paused.</p><button class="primary full" data-action="resume">Resume round ▶</button><button class="full" data-action="arcade-play">Restart round</button><button class="full" data-action="settings">Settings</button><button class="full" data-action="menu">Main menu</button>`);
+    if(this.dream.render())return;
     if(g.screen==='arcade-results'){
       const r=this.round,win=r.winners.includes(0),survival=r.mode.survival||['spleef','color-drop'].includes(r.mode.id);this.ui.overlay.innerHTML=this.ui.frame(win?'You did it!':'One more round?',r.mode.name.toUpperCase(),`<div class="arcade-result-icon">${win?'♛':r.mode.icon}</div><p class="arcade-result-caption">${win?'Victory':r.mode.id==='infection'?r.winners.length?'Survivors escaped':'The infection spread':survival&&!r.players[0].alive?'You were eliminated':'Round complete'}</p><ol class="arcade-results-list">${r.standings().map(p=>`<li><span>${p.name}</span><b>${Math.floor(survival&&p.alive?r.elapsed:p.score)}${survival?'s survived':''}</b></li>`).join('')}</ol><button class="primary full" data-action="arcade-play">Play again ▶</button><button class="full" data-action="arcade-random">Surprise me with another game ⤨</button><button class="full" data-action="menu">Choose another game</button>`);this.ui.overlay.querySelector('.close')?.setAttribute('data-action','menu');
     }

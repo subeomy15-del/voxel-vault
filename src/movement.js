@@ -1,10 +1,10 @@
-import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=48';
-import {armorInfusion} from './infusions.js?v=48';
-import {potionPower} from './potions.js?v=48';
-import { trapAt } from './traps.js?v=48';
-import { BLOCKS, ITEMS } from './data.js?v=48';
-import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=48';
-import { CROUCH_KEYS } from './controls.js?v=48';
+import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=49';
+import {armorInfusion} from './infusions.js?v=49';
+import {potionPower} from './potions.js?v=49';
+import { trapAt } from './traps.js?v=49';
+import { BLOCKS, ITEMS } from './data.js?v=49';
+import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=49';
+import { CROUCH_KEYS } from './controls.js?v=49';
 
 export const MOVEMENT = Object.freeze({ walk: 4.8, sprint: 7.4, jump: 8.8, gravity: 24, coyote: .11, buffer: .14, step: .52, mantle: 1.25 });
 const approach = (current, target, amount) => current < target ? Math.min(target, current + amount) : Math.max(target, current - amount);

@@ -1,6 +1,6 @@
-import {paintNaturalMaterial} from './natural-materials.js?v=48';
-import {paintBlockStyle} from './block-style.js?v=48';
-import { BLOCKS, hash } from './data.js?v=48';
+import {paintNaturalMaterial} from './natural-materials.js?v=49';
+import {paintBlockStyle} from './block-style.js?v=49';
+import { BLOCKS, hash } from './data.js?v=49';
 export const TILE=32,ATLAS_COLS=16;
 export const ATLAS_ROWS=2**Math.ceil(Math.log2(Math.ceil(Object.keys(BLOCKS).length*3/ATLAS_COLS)));
 export const ATLAS_WIDTH=TILE*ATLAS_COLS,ATLAS_HEIGHT=TILE*ATLAS_ROWS;
@@ -116,5 +116,18 @@ export function textureCanvas(){
     if(!b.plant){paintBlockStyle(ctx,type,side);paintNaturalMaterial(ctx,type,side);}
     ctx.restore();
   }
+  brighten(ctx);
   return canvas;
+}
+
+/** Pull each tile toward its own average and raise chroma: bold, readable blocks. */
+function brighten(ctx){
+  const image=ctx.getImageData(0,0,ATLAS_WIDTH,ATLAS_HEIGHT),d=image.data;
+  for(let ty=0;ty<ATLAS_ROWS;ty++)for(let tx=0;tx<ATLAS_COLS;tx++){
+    const mean=[0,0,0];let n=0;
+    const each=fn=>{for(let y=0;y<TILE;y++)for(let x=0;x<TILE;x++){const i=((ty*TILE+y)*ATLAS_WIDTH+tx*TILE+x)*4;if(d[i+3]>40)fn(i);}};
+    each(i=>{n++;for(let k=0;k<3;k++)mean[k]+=d[i+k];});if(!n)continue;for(let k=0;k<3;k++)mean[k]/=n;
+    each(i=>{const c=[0,1,2].map(k=>mean[k]+(d[i+k]-mean[k])*.62),grey=c[0]*.3+c[1]*.59+c[2]*.11;for(let k=0;k<3;k++)d[i+k]=Math.max(0,Math.min(255,(grey+(c[k]-grey)*1.3)*1.07+5));});
+  }
+  ctx.putImageData(image,0,0);
 }

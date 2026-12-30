@@ -1,30 +1,30 @@
-import {developerFlag} from './developer-tools.js?v=48';
-import {bagRoom,bagCount,BAG_CAPACITY,STACK_SIZE} from './bag-capacity.js?v=48';
-import {creatureSpawn} from './creature-registry.js?v=48';
-import {tickRuinEncounters,defeatRuinGuard,ruinEquipment} from './ruin-encounters.js?v=48';
-import {biomeEnemy} from './biome-ecology.js?v=48';
-import {useRod,claimSeaCache,activateWaystone,travelWaystone,trade,tickExploration} from './exploration.js?v=48';
-import {infuse,infusionValue,armorInfusion,secureRandom} from './infusions.js?v=48';
-import {ALTARS} from './infusion-registry.js?v=48';
-import {drinkPotion,potionFor,potionPower,potionDamageMultiplier} from './potions.js?v=48';
-import { armBlast,cancelDelayedActions } from './delayed-actions.js?v=48';
-import { saveHealth,preserveBeforeReplacement } from './save-health.js?v=48';
-import { NETHER_EXIT,NETHER_END,realmDestination } from './nether.js?v=48';
-import { installOutposts,FORGE_OFFERS } from './expeditions.js?v=48';
-import { canonicalItem,normalizeResources } from './resource-map.js?v=48';
-import { installDragonArena,summonDragon,defeatDragon,DRAGON_ALTAR } from './dragon.js?v=48';
-import { captureRealm,emptyRealm,RIFT_ANCHORS } from './realms.js?v=48';
-import { World,cellKey,WORLD_LIMIT,WORLD_BOTTOM,WORLD_TOP,SEA_LEVEL } from './world.js?v=48';
-import { ITEMS,BLOCKS,SMELTING,CROPS,CROP_BLOCKS,MATURE_CROPS,TIMBER,RECIPES,craft,maxCraft,hash,dailySeed } from './data.js?v=48';
-import { freshState,loadState,saveState,slotKey,importLegacy } from './save.js?v=48';
-import { ENEMIES,launchBolt,updateEnemies,targetMob } from './combat.js?v=48';
-import { movePlayer,requestJump } from './movement.js?v=48';
-import { overlapsBlock } from './shapes.js?v=48';
-import { activeEffect,canEat,consumeFood,tickSurvival } from './survival.js?v=48';
-import { ANIMALS,animalKind,tickAquaticLife } from './wildlife.js?v=48';
-import { CHAPTERS,journeyStage } from './journey.js?v=48';
-import { enchantGear,weaponPower,miningPower,armorProtection,awardAura } from './enchanting.js?v=48';
-import { tickTraps,trapAt } from './traps.js?v=48';
+import {developerFlag} from './developer-tools.js?v=49';
+import {bagRoom,bagCount,BAG_CAPACITY,STACK_SIZE} from './bag-capacity.js?v=49';
+import {creatureSpawn} from './creature-registry.js?v=49';
+import {tickRuinEncounters,defeatRuinGuard,ruinEquipment} from './ruin-encounters.js?v=49';
+import {biomeEnemy} from './biome-ecology.js?v=49';
+import {useRod,claimSeaCache,activateWaystone,travelWaystone,trade,tickExploration} from './exploration.js?v=49';
+import {infuse,infusionValue,armorInfusion,secureRandom} from './infusions.js?v=49';
+import {ALTARS} from './infusion-registry.js?v=49';
+import {drinkPotion,potionFor,potionPower,potionDamageMultiplier} from './potions.js?v=49';
+import { armBlast,cancelDelayedActions } from './delayed-actions.js?v=49';
+import { saveHealth,preserveBeforeReplacement } from './save-health.js?v=49';
+import { NETHER_EXIT,NETHER_END,realmDestination } from './nether.js?v=49';
+import { installOutposts,FORGE_OFFERS } from './expeditions.js?v=49';
+import { canonicalItem,normalizeResources } from './resource-map.js?v=49';
+import { installDragonArena,summonDragon,defeatDragon,DRAGON_ALTAR } from './dragon.js?v=49';
+import { captureRealm,emptyRealm,RIFT_ANCHORS } from './realms.js?v=49';
+import { World,cellKey,WORLD_LIMIT,WORLD_BOTTOM,WORLD_TOP,SEA_LEVEL } from './world.js?v=49';
+import { ITEMS,BLOCKS,SMELTING,CROPS,CROP_BLOCKS,MATURE_CROPS,TIMBER,RECIPES,craft,maxCraft,hash,dailySeed } from './data.js?v=49';
+import { freshState,loadState,saveState,slotKey,importLegacy } from './save.js?v=49';
+import { ENEMIES,launchBolt,updateEnemies,targetMob } from './combat.js?v=49';
+import { movePlayer,requestJump } from './movement.js?v=49';
+import { overlapsBlock } from './shapes.js?v=49';
+import { activeEffect,canEat,consumeFood,tickSurvival } from './survival.js?v=49';
+import { ANIMALS,animalKind,tickAquaticLife } from './wildlife.js?v=49';
+import { CHAPTERS,journeyStage } from './journey.js?v=49';
+import { enchantGear,weaponPower,miningPower,armorProtection,awardAura } from './enchanting.js?v=49';
+import { tickTraps,trapAt } from './traps.js?v=49';
 
 export class Game {
   constructor(renderer,audio,storage){this.renderer=renderer;this.audio=audio;this.storage=storage;this.keys=new Set();this.screen='menu';this.serial=0;this.touch={x:0,z:0};this.events=[];const saved=loadState(storage);if(!saved&&saveHealth(storage,slotKey('adventure')).blocked)throw Error('The saved world is unreadable. Its data has been preserved; no replacement world was started.');this.state=saved||freshState();this.loadWorld();}
@@ -274,6 +274,7 @@ export class Game {
     const camp=this.world.landmarks[0];if(!best&&Math.hypot(camp.x-this.pos.x,camp.z-this.pos.z)<2.5)best=camp;return best;
   }
   interact(){
+    if(this.arcade?.dream?.active)return this.arcade.dream.use();
     if(this.pickupDrop())return true;
     if(ITEMS[this.held]?.kind==='fishing')return useRod(this);
     if(this.held==='sea_chart'){this.pause('sea-charts');this.emit('screen');return;}
