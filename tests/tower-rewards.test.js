@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TOWER_PROFILE_KEY,TOWER_TROPHIES,TOWER_MASTER_TITLE,readTowerProfile,awardTowerSummit,towerMedal} from '../src/tower-rewards.js?v=49';
+import {TOWER_PROFILE_KEY,TOWER_TROPHIES,TOWER_MASTER_TITLE,readTowerProfile,awardTowerSummit,towerMedal} from '../src/tower-rewards.js?v=50';
 
 const courses = [
   {id:'tower-prism',crystalReward:120,medalTimes:{gold:150,silver:240,bronze:360}},

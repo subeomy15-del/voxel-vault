@@ -1,9 +1,9 @@
-import {installExploration} from './exploration-content.js?v=49';
-import {installAltars} from './infusion-registry.js?v=49';
-import {installPotions} from './potion-content.js?v=49';
-import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=49';
-import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=49';
-import { installContent } from './badlands-content.js?v=49';
+import {installExploration} from './exploration-content.js?v=50';
+import {installAltars} from './infusion-registry.js?v=50';
+import {installPotions} from './potion-content.js?v=50';
+import {BIOME_DEFINITIONS,UNDERGROUND_BIOMES} from './biome-registry.js?v=50';
+import { RESOURCE_ALIASES,canonicalItem } from './resource-map.js?v=50';
+import { installContent } from './badlands-content.js?v=50';
 export const VERSION = 2;
 export const BLOCKS = {
   grass: { name: 'Grass block', color: '#6c944f', solid: true, hardness: .65 },

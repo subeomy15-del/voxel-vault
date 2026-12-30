@@ -1,5 +1,5 @@
-import {icon} from './icons.js?v=49';
-import {ARCADE_MODES} from './arcade-round.js?v=49';
+import {icon} from './icons.js?v=50';
+import {ARCADE_MODES} from './arcade-round.js?v=50';
 const COLORS={'block-soccer':'#38c172','bomb-tag':'#ff7043','rocket-rumble':'#ff5c9e','coin-heist':'#f5a800','meteor-dodge':'#f0532d','redlight-rush':'#12b5a0','tnt-run':'#e8623a','laser-jump':'#7b5cff','gem-rush':'#00b8a9','spleef':'#2ba5f7','color-drop':'#a55bf5','infection':'#6abf26','crown-control':'#eca400','sky-battle':'#ef4565'};
 const ART={'block-soccer':'snow','bomb-tag':'blast_charge','rocket-rumble':'firecracker','coin-heist':'gold_ingot','meteor-dodge':'magma','redlight-rush':'iron_boots','tnt-run':'red_terracotta','laser-jump':'moonstone_orb','gem-rush':'diamond','spleef':'diamond_shovel','color-drop':'purple_wool','infection':'eye_of_ender','crown-control':'gold_helm','sky-battle':'iron_sword'};
 const tile=({name,sub,art,color,attrs,tag='',size=''})=>`<button class="home-tile ${size}" style="--tile:${color}" ${attrs}>${tag?`<em>${tag}</em>`:''}<span class="home-art">${art.map((a,i)=>`<i class="a${i}">${icon(a,96)}</i>`).join('')}</span><span class="home-label"><b>${name}</b><small>${sub}</small></span></button>`;

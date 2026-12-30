@@ -1,4 +1,4 @@
-import {DREAM_TEAMS,FLOOR,bedOf,bedCover,generatorOf,spawnOf} from './dream-map.js?v=49';
+import {DREAM_TEAMS,FLOOR,bedOf,bedCover,generatorOf,spawnOf} from './dream-map.js?v=50';
 // Rules and opponents for Dream Defenders. World access is injected, so a whole
 // match can run without a browser.
 export const DREAM_MODE=Object.freeze({id:'dream-defenders',name:'Dream Defenders',icon:'☾',color:'#ad72ff',tag:'AI BED BATTLE',description:'Guard your bed, bridge to rival islands and wake every other team.',duration:600,suddenDeath:420});
@@ -88,7 +88,7 @@ export class DreamRound{
     if(p.work>=time*1.5){p.work=0;p.workKey='';this.breakBlock(p,x,y,z);}return true;
   }
   think(p,dt){
-    p.target=null;p.swing=false;const base=DREAM_TEAMS[p.team],home=generatorOf(base),airborne=!this.get(Math.floor(p.x),Math.floor(p.y-.05),Math.floor(p.z));if(airborne)return;
+    p.target=null;p.swing=false;p.crouching=false;const base=DREAM_TEAMS[p.team],home=generatorOf(base),airborne=!this.get(Math.floor(p.x),Math.floor(p.y-.05),Math.floor(p.z));if(airborne)return;
     const atHome=dist(p,base)<8;if(atHome)this.shop(p);
     const foe=this.players.filter(q=>q.alive&&q.team!==p.team&&Math.abs(q.y-p.y)<3).sort((a,b)=>dist(p,a)-dist(p,b))[0];
     if(foe&&dist(p,foe)<5){if(dist(p,foe)<2.7){p.yaw=Math.atan2(p.x-foe.x,p.z-foe.z);p.swing=true;this.attack(p,foe);}else this.travel(p,foe,dt);return;}
@@ -123,10 +123,11 @@ export class DreamRound{
       const y=head?feet+1:feet;if(!this.work(p,cx,y,cz,dt)){const turn=(p.id%2?1:-1)*p.speed*dt,x=p.x+dz*turn,z=p.z-dx*turn;if(this.get(Math.floor(x),feet-1,Math.floor(z))&&!this.get(Math.floor(x),feet,Math.floor(z))){p.x=x;p.z=z;}}
       return;
     }
-    let pace=p.speed;
+    let pace=p.speed;const over=Math.floor(p.x+dx*1.3),beyond=Math.floor(p.z+dz*1.3);
+    if(!this.get(over,feet-1,beyond)){pace=3;p.crouching=true;}
     if(!this.get(cx,feet-1,cz)){
       let drop=0;for(let y=feet-2;y>=feet-3;y--)if(this.get(cx,y,cz)){drop=1;break;}
-      if(!drop){p.bridge=(p.bridge||0)+dt;if(p.bridge<.24)return;p.bridge=0;if(p.blocks<=0){p.goal=null;p.plan=0;if(p.respawn===0&&this.elapsed-(p.stuckAt??this.elapsed)>12){p.blocks=6;p.stuckAt=undefined;}else p.stuckAt??=this.elapsed;return;}
+      if(!drop){p.bridge=(p.bridge||0)+dt;if(p.bridge<.12)return;p.bridge=0;if(p.blocks<=0){p.goal=null;p.plan=0;if(p.respawn===0&&this.elapsed-(p.stuckAt??this.elapsed)>12){p.blocks=6;p.stuckAt=undefined;}else p.stuckAt??=this.elapsed;return;}
         if(this.place(cx,feet-1,cz,DREAM_TEAMS[p.team].block))p.blocks--;}
     }
     const x=p.x+dx*pace*dt,z=p.z+dz*pace*dt;if(!this.get(Math.floor(x),feet,Math.floor(z))){p.x=x;p.z=z;p.walk+=dt;}

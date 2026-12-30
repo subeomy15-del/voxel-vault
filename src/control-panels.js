@@ -1,6 +1,6 @@
-import {ENEMIES} from './combat.js?v=49';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=49';
-import {MOB_VARIATIONS,validVariation} from './mob-variations.js?v=49';
+import {ENEMIES} from './combat.js?v=50';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=50';
+import {MOB_VARIATIONS,validVariation} from './mob-variations.js?v=50';
 const button=(action,label)=>`<button data-action="${action}">${label}</button>`;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function installControlPanels(game,ui,multiplayer){
@@ -45,7 +45,7 @@ export function installControlPanels(game,ui,multiplayer){
     if(game.world!==seedWorld||game.screen!=='explorer')return;
     for(let step=0;step<48;step++){const angle=step*Math.PI/24,x=Math.round(game.pos.x+Math.cos(angle)*ring*210),z=Math.round(game.pos.z+Math.sin(angle)*ring*210);
      if(seedWorld.biome(x,z)!==id)continue;const y=seedWorld.ground(x,z);if(y<5||seedWorld.intersects(x,y,z,1.9,.4)||seedWorld.waterAt(x,y,z))continue;
-     Object.assign(game.pos,{x:x+.5,y:y+3,z:z+.5});game.vx=game.vz=game.velocity=0;game.flying=true;game.save();ui.resume();game.toast(BIOME_DEFINITIONS[id].name,'Creative flight enabled · Space rises, sneak descends');return;
+     Object.assign(game.pos,{x:x+.5,y:y+3,z:z+.5});game.vx=game.vz=game.velocity=0;game.flying=true;game.save();ui.resume();game.toast(BIOME_DEFINITIONS[id].name,'Creative flight enabled · Space rises, crouch descends');return;
     }await new Promise(resolve=>setTimeout(resolve,0));
    }game.toast('Not found nearby','Try a new Creative world for the expanded biome set.');})();return;
   }

@@ -1,12 +1,12 @@
-import {controlLabel} from './controls.js?v=49';
-import {developerFlag} from './developer-tools.js?v=49';
-import {PartyView} from './party-view.js?v=49';
-import {partyDash,partyObjective} from './party-rules.js?v=49';
-import {DreamDefenders} from './dream-defenders.js?v=49';
+import {controlLabel} from './controls.js?v=50';
+import {developerFlag} from './developer-tools.js?v=50';
+import {PartyView} from './party-view.js?v=50';
+import {partyDash,partyObjective} from './party-rules.js?v=50';
+import {DreamDefenders} from './dream-defenders.js?v=50';
 import * as THREE from '../vendor/three.module.js';
-import { PlayerModel } from './player-model.js?v=49';
-import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=49';
-import { CAMPAIGN, ARENAS } from './parkour-course.js?v=49';
+import { PlayerModel } from './player-model.js?v=50';
+import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=50';
+import { CAMPAIGN, ARENAS } from './parkour-course.js?v=50';
 const colors=['#b5a1ff','#ffbc73','#ff87ac','#81d7ff','#e9ec88'];
 export class Arcade {
   constructor(game,ui,parkour){
@@ -89,7 +89,7 @@ export class Arcade {
     this.hud.hidden=!this.active||!!this.game.screen;if(!this.active)return;
     const round=this.round,g=this.game;this.partyView?.update(g.screen?0:dt);
     for(const [i,{model,label}]of this.models.entries()){
-      const p=round.players[i+1];model.update({pos:p,yaw:p.yaw,pitch:0,moving:!!p.target,grounded:p.y>=13,walk:p.walk,state:{armorParts:{}},held:this.dream.active?this.dream.heldBy(p):round.mode.id==='sky-battle'?'wood_sword':''},p.alive);
+      const p=round.players[i+1];model.update({pos:p,yaw:p.yaw,pitch:0,moving:!!p.target,crouching:!!p.crouching,grounded:p.y>=13,walk:p.walk,state:{armorParts:{}},held:this.dream.active?this.dream.heldBy(p):round.mode.id==='sky-battle'?'wood_sword':''},p.alive);
       model.shirt.material.color.set(this.dream.active?round.teams[p.team].color:round.mode.id==='block-soccer'?(p.team===0?'#79f5cb':'#b5a1ff'):p.infected?'#9deb72':colors[i]);
       const point=!g.screen&&p.alive?this.r.screenPoint(p.x,p.y+2.2,p.z):null;label.hidden=!point||point.x<0||point.x>1||point.y<0||point.y>1;
       if(!label.hidden){label.style.left=point.x*100+'%';label.style.top=point.y*100+'%';label.textContent=p.name+(round.mode.id==='bomb-tag'&&round.holder===p.id?' · BOMB!':p.infected?' · INFECTED':'');}

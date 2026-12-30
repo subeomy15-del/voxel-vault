@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {World} from '../src/world.js?v=49';
-import {regionalClimate} from '../src/regional-climate.js?v=49';
-import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=49';
-import {STRUCTURE_TYPES,buildStructure} from '../src/structure-templates.js?v=49';
-import {BLOCKS,ITEMS} from '../src/data.js?v=49';
-import {regionalTree} from '../src/regional-trees.js?v=49';
-import {freshState,saveState,loadState} from '../src/save.js?v=49';
-import {ruinEquipment,defeatRuinGuard,tickRuinEncounters} from '../src/ruin-encounters.js?v=49';
-import {normalizeRoll} from '../src/infusions.js?v=49';
-import {integerHash} from '../src/climate.js?v=49';
+import {World} from '../src/world.js?v=50';
+import {regionalClimate} from '../src/regional-climate.js?v=50';
+import {BIOME_DEFINITIONS} from '../src/biome-registry.js?v=50';
+import {STRUCTURE_TYPES,buildStructure} from '../src/structure-templates.js?v=50';
+import {BLOCKS,ITEMS} from '../src/data.js?v=50';
+import {regionalTree} from '../src/regional-trees.js?v=50';
+import {freshState,saveState,loadState} from '../src/save.js?v=50';
+import {ruinEquipment,defeatRuinGuard,tickRuinEncounters} from '../src/ruin-encounters.js?v=50';
+import {normalizeRoll} from '../src/infusions.js?v=50';
+import {integerHash} from '../src/climate.js?v=50';
 const store=()=>{const data=new Map();return {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};};
 test('all 18 surface regions exist, climate is deterministic and terrain borders are continuous',()=>{
  const found=new Set();for(const seed of [7821,42])for(let x=-6000;x<=6000;x+=96)for(let z=-6000;z<=6000;z+=96)found.add(regionalClimate(seed,x,z).biome);

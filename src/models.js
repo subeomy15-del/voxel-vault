@@ -1,6 +1,6 @@
-import {variationColor} from './mob-variations.js?v=49';
+import {variationColor} from './mob-variations.js?v=50';
 import * as THREE from '../vendor/three.module.js';
-import { ANIMALS } from './wildlife.js?v=49';
+import { ANIMALS } from './wildlife.js?v=50';
 const sailTextures=new Map();
 function sailTexture(color){
   if(sailTextures.has(color))return sailTextures.get(color);
