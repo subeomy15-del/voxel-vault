@@ -1,9 +1,9 @@
-import { awardAura } from './enchanting.js?v=43';
+import { awardAura } from './enchanting.js?v=48';
 
 export const DAILY_GOALS = Object.freeze([
   Object.freeze({ stat: 'mined', target: 30, title: 'Gather 30 blocks', hint: 'Equip your axe or pickaxe. Hold mine on timber and stone to gather building supplies.', action: 'inventory', button: 'Choose a tool' }),
   Object.freeze({ stat: 'crafted', target: 5, title: 'Craft 5 batches', hint: 'Open crafting and turn timber into planks. Each batch counts, including Craft All.', action: 'craft', button: 'Open crafting' }),
-  Object.freeze({ stat: 'built', target: 20, title: 'Place 20 blocks', hint: 'Equip blocks from your backpack. Use right click or E to place them and build a foothold.', action: 'inventory', button: 'Choose building blocks' })
+  Object.freeze({ stat: 'built', target: 20, title: 'Place 20 blocks', hint: 'Equip blocks from your backpack. Use right click to place them and build a foothold.', action: 'inventory', button: 'Choose building blocks' })
 ]);
 export const DAILY_REWARD = Object.freeze({ aura: 45, bread: 3 });
 const VERSION = 1;

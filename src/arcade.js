@@ -1,10 +1,11 @@
-import {developerFlag} from './developer-tools.js?v=47';
-import {PartyView} from './party-view.js?v=43';
-import {partyDash,partyObjective} from './party-rules.js?v=43';
+import {controlLabel} from './controls.js?v=48';
+import {developerFlag} from './developer-tools.js?v=48';
+import {PartyView} from './party-view.js?v=48';
+import {partyDash,partyObjective} from './party-rules.js?v=48';
 import * as THREE from '../vendor/three.module.js';
-import { PlayerModel } from './player-model.js?v=43';
-import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=47';
-import { CAMPAIGN, ARENAS } from './parkour-course.js?v=43';
+import { PlayerModel } from './player-model.js?v=48';
+import { ArcadeRound, ARCADE_MODES, TILE_COLORS, TILE_BLOCKS, tileColor } from './arcade-round.js?v=48';
+import { CAMPAIGN, ARENAS } from './parkour-course.js?v=48';
 const colors=['#b5a1ff','#ffbc73','#ff87ac','#81d7ff','#e9ec88'];
 export class Arcade {
   constructor(game,ui,parkour){
@@ -95,7 +96,7 @@ export class Arcade {
   renderHud(){
     if(!this.active)return;const r=this.round,p=r.players[0],left=Math.ceil(r.mode.duration-r.elapsed);
     const objective=r.mode.party?partyObjective(r):r.mode.id==='color-drop'?`${TILE_COLORS[r.color]} · ${r.elapsed%8<5?'tiles drop in '+Math.ceil(5-r.elapsed%8)+'s':'STAY ON THIS COLOR'}`:r.mode.id==='infection'?(p.infected?'INFECTED · Click to tag survivors':'SURVIVOR · Keep away from the infected'):r.mode.id==='sky-battle'?`Health ${p.hp}/20 · Click to strike`:r.mode.id==='spleef'?'Aim down + click to break a tile':r.mode.description;
-    this.hud.innerHTML=`<div class="arcade-clock"><small>${r.mode.name.toUpperCase()}</small><b>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b><span>${r.players.filter(p=>p.alive).length} active · 5 AI</span></div><div class="arcade-objective ${r.mode.id==='redlight-rush'?'light-'+r.light.toLowerCase():''}">${objective}</div>${r.noticeUntil>r.elapsed?`<div class="party-announcement">${r.notice}</div>`:''}<div class="arcade-scores"><small>LEADERBOARD</small>${r.standings().map((p,i)=>`<div class="${p.bot?'':'is-you'}"><span>${i+1}. ${p.name}${p.alive?'':' · OUT'}</span><b>${Math.floor(p.score)}</b></div>`).join('')}</div>${r.countdown>0?`<div class="arcade-countdown"><b>${Math.ceil(r.countdown)}</b><span>Get ready · ${r.mode.name}</span></div>`:!p.alive&&!r.ended?`<div class="arcade-countdown"><b>${Math.ceil(p.respawn)}</b><span>Respawning</span></div>`:''}${r.mode.party?`<button class="party-dash" data-action="arcade-dash" ${r.elapsed<p.dashReady||r.countdown>0?'disabled':''}><b>ϟ DASH</b><small>${r.elapsed<p.dashReady?(p.dashReady-r.elapsed).toFixed(1)+'s':'R · TAP'}</small></button>`:''}<div class="arcade-controls">WASD move · Space jump · Shift sprint · Click action${r.mode.party?' · R dash':''} · Esc pause</div>`;
+    this.hud.innerHTML=`<div class="arcade-clock"><small>${r.mode.name.toUpperCase()}</small><b>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b><span>${r.players.filter(p=>p.alive).length} active · 5 AI</span></div><div class="arcade-objective ${r.mode.id==='redlight-rush'?'light-'+r.light.toLowerCase():''}">${objective}</div>${r.noticeUntil>r.elapsed?`<div class="party-announcement">${r.notice}</div>`:''}<div class="arcade-scores"><small>LEADERBOARD</small>${r.standings().map((p,i)=>`<div class="${p.bot?'':'is-you'}"><span>${i+1}. ${p.name}${p.alive?'':' · OUT'}</span><b>${Math.floor(p.score)}</b></div>`).join('')}</div>${r.countdown>0?`<div class="arcade-countdown"><b>${Math.ceil(r.countdown)}</b><span>Get ready · ${r.mode.name}</span></div>`:!p.alive&&!r.ended?`<div class="arcade-countdown"><b>${Math.ceil(p.respawn)}</b><span>Respawning</span></div>`:''}${r.mode.party?`<button class="party-dash" data-action="arcade-dash" ${r.elapsed<p.dashReady||r.countdown>0?'disabled':''}><b>ϟ DASH</b><small>${r.elapsed<p.dashReady?(p.dashReady-r.elapsed).toFixed(1)+'s':'R · TAP'}</small></button>`:''}<div class="arcade-controls">WASD move · Space jump · ${controlLabel('sprint',this.ui.settings)} sprint · Click action${r.mode.party?' · R dash':''} · Esc pause</div>`;
   }
   render(){
     const g=this.game;document.body.classList.toggle('arcade-active',this.active);

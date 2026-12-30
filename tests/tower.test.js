@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Game } from '../src/game.js?v=43';
-import { Parkour } from '../src/parkour.js?v=43';
-import { TOWER_WORLDS, CAMPAIGN, COURSES, courseGeometry } from '../src/parkour-course.js?v=43';
-import { TOWER_PROFILE_KEY, readTowerProfile } from '../src/tower-rewards.js?v=43';
+import { Game } from '../src/game.js?v=48';
+import { Parkour } from '../src/parkour.js?v=48';
+import { TOWER_WORLDS, CAMPAIGN, COURSES, courseGeometry } from '../src/parkour-course.js?v=48';
+import { TOWER_PROFILE_KEY, readTowerProfile } from '../src/tower-rewards.js?v=48';
 
 function harness(){
   const storage={data:new Map(),getItem(k){return this.data.get(k)||null;},setItem(k,v){this.data.set(k,v);}};

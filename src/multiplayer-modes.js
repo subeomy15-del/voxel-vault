@@ -1,5 +1,6 @@
-import { ITEMS } from './data.js?v=43';
-import { BEDWARS_BEDS, BEDWARS_BLOCKS, BEDWARS_SHOP, MODE_RULES } from './mode-rules.js?v=43';
+import {controlLabel} from './controls.js?v=48';
+import { ITEMS } from './data.js?v=48';
+import { BEDWARS_BEDS, BEDWARS_BLOCKS, BEDWARS_SHOP, MODE_RULES } from './mode-rules.js?v=48';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const number = value => Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -268,7 +269,7 @@ export class MultiplayerModes {
       location.querySelector('strong').textContent = this.mode === 'bedwars' ? `${teamName(self.team)} team` : self.role === 'runner' ? 'You are the runner' : 'You are a hunter';
       location.querySelector('small').textContent = this.mode === 'bedwars' ? 'Protect your bed. Take their island.' : self.role === 'runner' ? 'Three beacons. One escape.' : 'Follow the runner. Stop the escape.';
     }
-    if (this.footer) this.footer.innerHTML = `<kbd>1</kbd> Sword &nbsp; <kbd>2</kbd> Pickaxe &nbsp; <kbd>Shift</kbd> Sprint &nbsp; ${this.mode === 'bedwars' ? '<kbd>B</kbd> Bridge &nbsp; <kbd>K</kbd> Shop' : '<kbd>P</kbd> Ping location'}`;
+    if (this.footer) this.footer.innerHTML = `<kbd>1</kbd> Sword &nbsp; <kbd>2</kbd> Pickaxe &nbsp; <kbd>${controlLabel('sprint',this.game.renderer?.settings)}</kbd> Sprint &nbsp; ${this.mode === 'bedwars' ? '<kbd>B</kbd> Bridge &nbsp; <kbd>K</kbd> Shop' : '<kbd>P</kbd> Ping location'}`;
   }
 
   renderMarkers() {
@@ -299,7 +300,7 @@ export class MultiplayerModes {
       }).join('')}</div><p class="match-feedback" role="status">${escape(this.message)}</p><button class="match-primary" data-mode-action="close">Back to the battle <kbd>K / Esc</kbd></button>`;
     } else if (screen === 'match-headstart') {
       title = `The hunt begins in ${Math.max(0, Math.ceil((this.match.headStartUntil - this.now()) / 1000))}`;
-      body = '<p>The runner has a head start. When the countdown ends, follow your compass and work together to catch them.</p><div class="match-wait-symbol">⌖</div><small>Your sword is in slot 1. Shift to sprint. Stay on the runner’s trail.</small>';
+      body = '<p>The runner has a head start. When the countdown ends, follow your compass and work together to catch them.</p><div class="match-wait-symbol">⌖</div><small>Your sword is in slot 1. Hold sprint to keep up. Stay on the runner’s trail.</small>';
     } else if (screen === 'match-respawn') {
       title = `Back in ${Math.max(1, Math.ceil((self.respawnAt - this.now()) / 1000))}…`;
       body = `<p>${this.mode === 'bedwars' ? 'Your bed is still standing. You’ll respawn at your team’s base.' : 'Catch your breath. You’ll rejoin the hunt in a moment.'}</p><div class="match-wait-symbol">↻</div>`;

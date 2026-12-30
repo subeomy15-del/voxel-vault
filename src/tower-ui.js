@@ -1,6 +1,7 @@
-import { TOWER_WORLDS } from './tower-course.js?v=43';
-import { readTowerProfile, TOWER_TROPHIES } from './tower-rewards.js?v=43';
-import { formatRunTime } from './game-timer.js?v=43';
+import {controlLabel} from './controls.js?v=48';
+import { TOWER_WORLDS } from './tower-course.js?v=48';
+import { readTowerProfile, TOWER_TROPHIES } from './tower-rewards.js?v=48';
+import { formatRunTime } from './game-timer.js?v=48';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const towerArt=world=>`<div class="tower-art" aria-hidden="true"><div class="tower-halo"></div><div class="tower-stack">${world.stages.map((s,i)=>`<i style="--floor:${s.color};--step:${i}"><b></b></i>`).reverse().join('')}<span>♛</span></div><div class="tower-cloud cloud-one"></div><div class="tower-cloud cloud-two"></div></div>`;
@@ -46,7 +47,7 @@ export class TowerUI {
       }
     }
     if(g.screen==='towers'){
-      this.ui.overlay.innerHTML=this.ui.frame('The only way is up.','TOWER PARKOUR',`<p class="tower-intro">Three worlds. Eight colored floors in each tower. A different skill on every floor, a checkpoint before every challenge, and a trophy at the summit.</p><div class="tower-profile"><b>◆ ${profile.crystals}<small>CRYSTALS</small></b><b>♛ ${profile.trophies.length}/3<small>SUMMIT TROPHIES</small></b><span>${escape(profile.titles.at(-1)||'Your first summit awaits')}</span></div><div class="tower-world-grid">${TOWER_WORLDS.map(world=>this.worldCard(world,profile)).join('')}</div><div class="tower-obstacle-guide"><h3>Eight ways to climb</h3><p>Precision jumps · zigzag balance beams · crouch tunnels · launch pads · moving lifts · crumbling steps · timed gates · rotating sweepers</p><small>WASD move · Space jump · Shift sprint · Ctrl / C crouch · R retry. Touch controls include crouch.</small></div><button class="full" data-action="menu">Main menu</button>`,true);
+      this.ui.overlay.innerHTML=this.ui.frame('The only way is up.','TOWER PARKOUR',`<p class="tower-intro">Three worlds. Eight colored floors in each tower. A different skill on every floor, a checkpoint before every challenge, and a trophy at the summit.</p><div class="tower-profile"><b>◆ ${profile.crystals}<small>CRYSTALS</small></b><b>♛ ${profile.trophies.length}/3<small>SUMMIT TROPHIES</small></b><span>${escape(profile.titles.at(-1)||'Your first summit awaits')}</span></div><div class="tower-world-grid">${TOWER_WORLDS.map(world=>this.worldCard(world,profile)).join('')}</div><div class="tower-obstacle-guide"><h3>Eight ways to climb</h3><p>Precision jumps · zigzag balance beams · crouch tunnels · launch pads · moving lifts · crumbling steps · timed gates · rotating sweepers</p><small>WASD move · Space jump · ${controlLabel('sprint',this.ui.settings)} sprint · ${controlLabel('crouch',this.ui.settings)} crouch · R retry. Touch controls include crouch.</small></div><button class="full" data-action="menu">Main menu</button>`,true);
       this.ui.overlay.querySelector('.close')?.setAttribute('data-action','menu');
     }
     if(!this.active){this.update();return;}

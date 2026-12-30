@@ -1,20 +1,20 @@
-import {biomeDetail,detailedSurface} from './biome-detail.js?v=43';
-import {wetlandPlants} from './wetland-plants.js?v=43';
-import {locateStronghold,stampStronghold} from './stronghold.js?v=43';
-import {coordinateHash} from './coordinate-hash.js?v=43';
-import {continentalClimate,caveRegion} from './terrain-v11.js?v=43';
-import {SpatialLights} from './spatial-lights.js?v=43';
-import {expandedClimate,regionalClimate,regionalSurface} from './regional-climate.js?v=43';
-import {StructureGenerator} from './structure-generator.js?v=43';
-import {climateAt,blendedSurface,smooth} from './climate.js?v=43';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=43';
-import {EditMap} from './edit-map.js?v=43';
-import { netherHeight,netherBlock } from './nether.js?v=43';
-import { BLOCKS, BIOMES, LANDMARKS, hash } from './data.js?v=43';
-import { canonicalItem } from './resource-map.js?v=43';
-import { terrainHeight,treeAt,growTree,plantAt } from './landscape.js?v=43';
-import { boxesFor,overlapsBlock,rayShape } from './shapes.js?v=43';
-import { CLOUDSTEP,courseGeometry,courseForSeed } from './parkour-course.js?v=43';
+import {biomeDetail,detailedSurface} from './biome-detail.js?v=48';
+import {wetlandPlants} from './wetland-plants.js?v=48';
+import {locateStronghold,stampStronghold} from './stronghold.js?v=48';
+import {coordinateHash} from './coordinate-hash.js?v=48';
+import {continentalClimate,caveRegion} from './terrain-v11.js?v=48';
+import {SpatialLights} from './spatial-lights.js?v=48';
+import {expandedClimate,regionalClimate,regionalSurface} from './regional-climate.js?v=48';
+import {StructureGenerator} from './structure-generator.js?v=48';
+import {climateAt,blendedSurface,smooth} from './climate.js?v=48';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=48';
+import {EditMap} from './edit-map.js?v=48';
+import { netherHeight,netherBlock } from './nether.js?v=48';
+import { BLOCKS, BIOMES, LANDMARKS, hash } from './data.js?v=48';
+import { canonicalItem } from './resource-map.js?v=48';
+import { terrainHeight,treeAt,growTree,plantAt } from './landscape.js?v=48';
+import { boxesFor,overlapsBlock,rayShape } from './shapes.js?v=48';
+import { CLOUDSTEP,courseGeometry,courseForSeed } from './parkour-course.js?v=48';
 export const CHUNK=16, WORLD_LIMIT=2**40, WORLD_BOTTOM=-64, WORLD_TOP=95, SEA_LEVEL=4;
 export const cellKey=(x,y,z)=>`${x},${y},${z}`;
 export class World {
@@ -24,7 +24,7 @@ export class World {
     this.landmarks=LANDMARKS.map(l=>({...l,y:this.height(l.x,l.z)+1}));
     if(this.course)this.landmarks=courseForSeed(seed).checkpoints.map((cp,i)=>({...cp,id:'course-'+i,type:'landscape',subtitle:'Sky campaign checkpoint',color:'#a9e8ce'}));
     if(dimension==='overworld')for(const [id,name,x,z,color]of [['badlands','Badlands · Draugr Knights',240,180,'#b77745'],['savanna','Savanna',220,-60,'#a2a063'],['marsh','Marsh',-240,200,'#75815a']])this.landmarks.push({id,name,x,z,y:this.height(x,z)+1,color,type:'landscape',subtitle:id==='badlands'?'Hunt knights for Knight Hearts':'Explore a new biome'});
-    if(dimension==='ender')this.landmarks=[{id:'camp',name:'Arrival island',subtitle:'Ender Gate: use E to return to Survival',x:0,y:19,z:0,type:'landscape',color:'#b9a3ff'},{id:'spire',name:'Obsidian spires',subtitle:'Moonstone and violet crystal',x:48,y:24,z:0,type:'landscape',color:'#ac83e8'}];
+    if(dimension==='ender')this.landmarks=[{id:'camp',name:'Arrival island',subtitle:'Ender Gate: right click to return to Survival',x:0,y:19,z:0,type:'landscape',color:'#b9a3ff'},{id:'spire',name:'Obsidian spires',subtitle:'Moonstone and violet crystal',x:48,y:24,z:0,type:'landscape',color:'#ac83e8'}];
     if(dimension==='nether')this.landmarks=[{id:'nether-camp',name:'Nether Gate',subtitle:'Find the gateway to the Ender world',x:0,y:20,z:0,type:'landscape',color:'#e77d5d'},{id:'nether-fortress',name:'Ashen Fortress',subtitle:'A dangerous route lies beyond',x:72,y:25,z:-48,type:'landscape',color:'#d59a70'}];
     this.stronghold=this.terrain>=11&&dimension==='overworld'?locateStronghold(this):null;this.makeCamp();this.chunkTops=new Map();this.ruins=this.terrain>=7&&dimension==='overworld'?new StructureGenerator(this):null;
   }

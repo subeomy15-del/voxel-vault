@@ -10,7 +10,7 @@ export function installDragonArena(g){
   for(const[x,z]of DRAGON_TOWERS){for(let y=19;y<25;y++)put(x,y,z,'obsidian');put(x,25,z,'dragon_crystal');}
   put(0,19,-7,'dragon_altar');s.arena=true;
  }
- w.landmarks.push({id:'dragon',name:'Dragon Altar',subtitle:'Press E at the altar to challenge the dragon',...DRAGON_ALTAR,type:'landscape',color:'#b5a3df'});
+ w.landmarks.push({id:'dragon',name:'Dragon Altar',subtitle:'Right click at the altar to challenge the dragon',...DRAGON_ALTAR,type:'landscape',color:'#b5a3df'});
  if(s.active&&!g.mobs.some(m=>m.kind==='dragon'))spawnDragon(g);
 }
 function spawnDragon(g){

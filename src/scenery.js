@@ -1,17 +1,17 @@
-import {SkyLife} from './sky-life.js?v=43';
-import {weatherAt,localConditions} from './weather.js?v=43';
-import {WeatherView} from './weather-view.js?v=43';
-import {habitatInstances} from './visual-habitat.js?v=43';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=43';
-import {BIOME_DETAIL} from './biome-detail.js?v=43';
-import {ATMOSPHERES} from './atmosphere-profiles.js?v=43';
+import {SkyLife} from './sky-life.js?v=48';
+import {weatherAt,localConditions} from './weather.js?v=48';
+import {WeatherView} from './weather-view.js?v=48';
+import {habitatInstances} from './visual-habitat.js?v=48';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=48';
+import {BIOME_DETAIL} from './biome-detail.js?v=48';
+import {ATMOSPHERES} from './atmosphere-profiles.js?v=48';
 import * as THREE from '../vendor/three.module.js';
-import { hash } from './data.js?v=43';
+import { hash } from './data.js?v=48';
 export class Scenery {
   constructor(renderer){
     this.atmospheres=Object.fromEntries(Object.entries(ATMOSPHERES).map(([id,p])=>[id,Object.fromEntries(Object.entries(p).map(([k,color])=>[k,new THREE.Color(color)]))]));this.targetZenith=new THREE.Color();this.targetHorizon=new THREE.Color();
     this.skyLife=new SkyLife(renderer);this.weatherView=new WeatherView(renderer);this.owner=renderer;this.time={value:0};this.wind={value:1};
-    this.palette=Object.fromEntries(Object.entries({day:'#6aa6cf',horizon:'#c4d8df',dusk:'#edaa79',cloud:'#f6f0dd',cave:'#162128',sun:'#edf1f3',sunset:'#dfbfab'}).map(([key,color])=>[key,new THREE.Color(color)]));
+    this.palette=Object.fromEntries(Object.entries({day:'#6aa6cf',horizon:'#c4d8df',dusk:'#edaa79',cloud:'#f6f0dd',cave:'#162128',sun:'#fff0d2',sunset:'#dfbfab'}).map(([key,color])=>[key,new THREE.Color(color)]));
     this.skyUniforms={sunDirection:{value:new THREE.Vector3(-.5,.8,.3)},zenith:{value:new THREE.Color('#6eabcb')},horizon:{value:new THREE.Color('#d6dbca')},night:{value:0},rift:{value:0},cloudCover:{value:.35},time:this.time};
     const skyMaterial=new THREE.ShaderMaterial({uniforms:this.skyUniforms,side:THREE.BackSide,depthWrite:false,
       vertexShader:'varying vec3 vSky;void main(){vSky=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -30,7 +30,7 @@ export class Scenery {
       vec3 cell=floor(d*370.);float star=step(.9988,rand(cell))*pow(max(0.,1.-length(fract(d*370.)-.5)*1.6),3.);
       col+=vec3(.77,.88,1.)*star*night*smoothstep(.05,.4,h)*(1.-cloudMask);
       float ribbon=sin(d.x*5.+sin(d.z*4.+time*.015)*1.3+d.y*9.);float nebula=pow(max(0.,1.-abs(ribbon)),3.)*pow(max(0.,d.y),.4);
-      col+=rift*(vec3(.09,.035,.16)*nebula+vec3(.02,.065,.08)*pow(max(0.,1.-abs(ribbon-.4)),4.)*h);gl_FragColor=vec4(col,1.0);
+      col+=rift*(vec3(.09,.035,.16)*nebula+vec3(.02,.065,.08)*pow(max(0.,1.-abs(ribbon-.4)),4.)*h);col=max(vec3(0.),mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,1.35));gl_FragColor=vec4(col,1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`});
@@ -139,8 +139,8 @@ export class Scenery {
     const r=this.owner;r.scene.background.copy(inCave?this.palette.cave:uniforms.horizon.value);r.scene.fog.color.copy(r.scene.background);
     this.clouds.count=r.options.quality==='low'?40:r.options.quality==='medium'?80:120;
     const distance=r.options.renderDistance*16*(BIOME_DETAIL[biome]?.fog||1);r.scene.fog.near=inCave?20:distance*.7;r.scene.fog.far=inCave?45:distance+16;
-    r.sun.intensity=inCave?.06:.14+day*1.45;r.sun.color.set('#b7cee7').lerp(this.palette.sun,day).lerp(this.palette.sunset,dusk*.3);
-    r.ambient.intensity=game.effect('nightvision')?Math.max(2.3,2.3+(game.potionPower('nightvision')-1)*.45):inCave?.38:.45+day*.68;r.ambient.color.set('#e1e8e5');r.ambient.groundColor.lerp(profile.ground,blend);
+    r.sun.intensity=inCave?.06:.14+day*2.05;r.sun.color.set('#b7cee7').lerp(this.palette.sun,day).lerp(this.palette.sunset,dusk*.3);
+    r.ambient.intensity=game.effect('nightvision')?Math.max(2.3,2.3+(game.potionPower('nightvision')-1)*.45):inCave?.38:.45+day*.68;r.ambient.color.set('#cfe0f2');r.ambient.groundColor.lerp(profile.ground,blend);
     if(game.effect('nightvision')){r.scene.fog.near=45;r.scene.fog.far=95;r.lantern.intensity=Math.max(r.lantern.intensity,5);}
     if(game.state.dimension==='ender'){
       uniforms.zenith.value.set('#100d29');uniforms.horizon.value.set('#51416c');uniforms.night.value=.65;

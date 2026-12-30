@@ -6,6 +6,10 @@ Latest: [Skybound Arcade — 12 parkour courses, six arcade games, and active AI
 
 A browser voxel adventure with an Overworld → Nether → Ender Dragon journey, building, crafting, farming, gliding and local saves. Joinable lobbies support shared Creative worlds, Bed Wars and Manhunt. Natural green foliage, textured blocks and soft shadows; no bloom.
 
+## Standard controls
+
+WASD moves, Space jumps, **Shift** sneaks, **Ctrl** or a double-tap of **W** sprints, **E** opens the inventory, **Q** drops an item, right click uses or places, and middle click picks a block. Hover an inventory item and press 1–9 to move it to that hotbar slot. F1 hides the interface, F3 shows performance and F5 changes the camera. Settings → Gameplay → Control layout restores the previous Voxel Vault keys. In a browser, Ctrl + W can close the tab, so double-tap W is the safer sprint.
+
 ## Living Earth atmosphere
 
 The Overworld now has continuous weather fronts, wind-driven rain and vegetation, dawn mist and warmer sunrise/sunset horizons. Distant birds circle during fair daylight. Forest birds, coastal calls and nighttime insects follow local habitat and daylight; shelter muffles rain. The location readout shows the local solar clock and weather. These are procedural wilderness conditions, not real-world geography or live weather.

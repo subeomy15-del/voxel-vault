@@ -1,27 +1,27 @@
-import {installDeveloperTools} from './developer-tools.js?v=47';
-import { Arcade } from './arcade.js?v=47';
-import { TowerUI } from './tower-ui.js?v=43';
-import {potionFor} from './potions.js?v=43';
-import {installWorldDebug} from './world-debug.js?v=43';
-import {openDurableStorage} from './durable-storage.js?v=43';
-import {showStartupFailure} from './startup-errors.js?v=43';
-import { MultiplayerModes } from './multiplayer-modes.js?v=43';
-import { Parkour } from './parkour.js?v=47';
-import { ParkourUI } from './parkour-ui.js?v=47';
-import { ParkourView } from './parkour-view.js?v=43';
-import { movementInput,releaseJump } from './movement.js?v=47';
-import { applyLook, clearControls, hotbarIndex } from './controls.js?v=43';
-import { installControlPanels } from './control-panels.js?v=43';
-import { Multiplayer } from './multiplayer.js?v=47';
-import { MultiplayerUI } from './multiplayer-ui.js?v=43';
-import { MultiplayerPlayers } from './multiplayer-players.js?v=43';
-import { FieldGoals } from './field-goals.js?v=43';
-import { ITEMS,BLOCKS } from './data.js?v=43';
-import { Renderer } from './render.js?v=43';
-import { Game } from './game.js?v=47';
-import { Audio } from './audio.js?v=43';
-import { UI } from './ui.js?v=43';
-import { loadSettings,saveSettings } from './save.js?v=43';
+import {installDeveloperTools} from './developer-tools.js?v=48';
+import { Arcade } from './arcade.js?v=48';
+import { TowerUI } from './tower-ui.js?v=48';
+import {potionFor} from './potions.js?v=48';
+import {installWorldDebug} from './world-debug.js?v=48';
+import {openDurableStorage} from './durable-storage.js?v=48';
+import {showStartupFailure} from './startup-errors.js?v=48';
+import { MultiplayerModes } from './multiplayer-modes.js?v=48';
+import { Parkour } from './parkour.js?v=48';
+import { ParkourUI } from './parkour-ui.js?v=48';
+import { ParkourView } from './parkour-view.js?v=48';
+import { movementInput,releaseJump } from './movement.js?v=48';
+import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=48';
+import { installControlPanels } from './control-panels.js?v=48';
+import { Multiplayer } from './multiplayer.js?v=48';
+import { MultiplayerUI } from './multiplayer-ui.js?v=48';
+import { MultiplayerPlayers } from './multiplayer-players.js?v=48';
+import { FieldGoals } from './field-goals.js?v=48';
+import { ITEMS,BLOCKS } from './data.js?v=48';
+import { Renderer } from './render.js?v=48';
+import { Game } from './game.js?v=48';
+import { Audio } from './audio.js?v=48';
+import { UI } from './ui.js?v=48';
+import { loadSettings,saveSettings } from './save.js?v=48';
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
 export const settings=loadSettings(storage);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){settings.bobbing=false;settings.cameraEffects=false;}
@@ -40,9 +40,15 @@ try{
   installDeveloperTools(game,ui,multiplayer);
   const canvas=renderer.renderer.domElement;const use=()=>{if(game.interact()===true){game.placeHeld=true;game.placeTimer=.3;}};let dragging=false,lastTouch=null,lastSpace=0,expectedUnlock=false;
   const open=screen=>{if(game.screen===screen){ui.resume();return;}game.pause(screen);ui.render();};
-  addEventListener('keydown',e=>{
+  // Event fields are read-only, so handlers receive the translated action code instead.
+  const translated=e=>({code:actionCode(e.code,settings),target:e.target,repeat:e.repeat,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,preventDefault:()=>e.preventDefault()});
+  addEventListener('keydown',event=>{const e=translated(event);
     if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(game.screen==='multiplayer'||game.screen?.startsWith('match-'))return;
     if(e.code==='Tab'&&game.screen){if(['inventory','craft','enchant'].includes(game.screen)&&!e.shiftKey){e.preventDefault();ui.resume();}return;}
+    if(event.code==='KeyE'&&event.repeat)return;
+    if(['F1','F3'].includes(event.code))event.preventDefault();
+    if(e.code==='HideInterface'){if(!e.repeat&&!game.screen)document.body.classList.toggle('hide-game-ui');return;}
+    if(game.screen==='inventory'&&isStandard(settings)&&!e.repeat){const slot=hotbarIndex(e.code),item=document.querySelector('.pack-slot:hover')?.dataset.item;if(slot>=0&&item&&slot<game.state.bar.length){const from=game.state.bar.indexOf(item);game.assignHotbar(item,slot,from<0?null:from);ui.refreshItems();return;}}
     if(['F2','F3','F4','F5','Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
     if(['F2','F3'].includes(e.code)&&!e.repeat){settings.debugFPS=!settings.debugFPS;saveSettings(storage,settings);renderer.applySettings?.(settings);return;}
     if(game.screen==='towers'&&e.code==='Escape'){ui.action('menu');return;}
@@ -56,20 +62,20 @@ try{
     const panels={KeyG:'players',KeyZ:'emotes',KeyI:'invite',KeyU:'explorer'};
     if(panels[e.code]&&(!game.screen||game.screen===panels[e.code])){open(panels[e.code]);return;}
     if(e.code==='KeyH'&&(!game.screen||game.screen==='inventory')){game.useFirecracker();ui.refreshItems();return;}
-    if(game.screen)return;if(e.code==='KeyP'||e.code==='F5'){ui.action('camera');return;}movementInput(game,e.code,true);
+    if(game.screen)return;if(e.code==='KeyP'||e.code==='F5'){ui.action('camera');return;}sprintTap(game,e.code,true,performance.now(),settings);movementInput(game,e.code,true);
     if(arcade.active&&e.code==='KeyR'){arcade.dash();return;}
     if(parkour.active&&!arcade.active&&e.code==='KeyR'){parkour.resetToCheckpoint();return;}
     const slot=hotbarIndex(e.code);if(slot>=0&&slot<game.state.bar.length)game.select(slot);
-    if(e.code==='Space'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Taking the scenic route':'Back on solid ground',game.flying?'Space to rise · X to descend':'');}lastSpace=performance.now();game.jump();}
+    if(e.code==='Space'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Taking the scenic route':'Back on solid ground',game.flying?'Space to rise · Sneak to descend':'');}lastSpace=performance.now();game.jump();}
     if(parkour.active)return;
-    if(e.code==='KeyY'&&multiplayer.active)multiplayer.ping().catch(error=>game.toast('Could not send ping',error.message));if(e.code==='KeyL')game.toggleGlide();if(e.code==='KeyR')game.dash();if(e.code==='KeyT')game.rotateBuilding();if(e.code==='KeyE')use();if(e.code==='KeyB'){ui.catalogue=true;open('inventory');}if(e.code==='KeyF'){if(potionFor(game.held))game.drink(game.held);else game.eatAvailable();}if(e.code==='KeyQ')game.dropHeld(e.shiftKey);
+    if(e.code==='KeyY'&&multiplayer.active)multiplayer.ping().catch(error=>game.toast('Could not send ping',error.message));if(e.code==='KeyL')game.toggleGlide();if(e.code==='KeyR')game.dash();if(e.code==='KeyT')game.rotateBuilding();if(e.code==='KeyE')use();if(e.code==='KeyB'){ui.catalogue=true;open('inventory');}if(e.code==='KeyF'){if(potionFor(game.held))game.drink(game.held);else game.eatAvailable();}if(e.code==='KeyQ')game.dropHeld(isStandard(settings)?e.ctrlKey:e.shiftKey);
   });
-  addEventListener('keyup',e=>{movementInput(game,e.code,false);if(e.code==='Space')releaseJump(game);if(e.code==='KeyE')game.placeHeld=false;if(e.code==='F4')document.body.classList.remove('hide-game-ui');});
+  addEventListener('keyup',event=>{const e=translated(event);sprintTap(game,e.code,false,0,settings);movementInput(game,e.code,false);if(e.code==='Space')releaseJump(game);if(e.code==='KeyE')game.placeHeld=false;if(e.code==='F4')document.body.classList.remove('hide-game-ui');});
   addEventListener('blur',()=>{clearControls(game);dragging=false;lastTouch=null;document.body.classList.remove('hide-game-ui');if(!game.screen){game.pause();ui.render();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){game.save();storage.flush?.();if(!game.screen){game.pause();ui.render();}}});
   document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!game.screen&&!expectedUnlock){game.pause();ui.render();}expectedUnlock=false;});
   addEventListener('mousemove',e=>{if(game.screen)return;if(document.pointerLockElement===canvas||dragging)applyLook(game,e.movementX,e.movementY,settings.sensitivity);});
-  const pickBlock=()=>{if(!game.creative||!game.target)return;const name=BLOCKS[game.target.type].drop||game.target.type;if(!game.state.inv[name])game.add(name,999);game.equip(name);};
+  const pickBlock=()=>{if(!game.target)return;const name=BLOCKS[game.target.type]?.drop||game.target.type;if(!game.creative&&!(game.state.inv[name]>0))return;if(!game.state.inv[name])game.add(name,999);game.equip(name);};
   canvas.addEventListener('pointerdown',e=>{
     if(game.screen)return;game.audio.start();if(e.pointerType==='touch'){lastTouch={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;}
     if(e.button===0&&e.altKey&&game.creative){e.preventDefault();pickBlock();return;}
@@ -79,7 +85,7 @@ try{
   canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!lastTouch||lastTouch.id!==e.pointerId||game.screen)return;applyLook(game,e.clientX-lastTouch.x,e.clientY-lastTouch.y,settings.sensitivity,true);lastTouch.x=e.clientX;lastTouch.y=e.clientY;});
   addEventListener('pointerup',e=>{if(e.pointerType==='touch'){if(lastTouch?.id===e.pointerId)lastTouch=null;return;}if(e.button===0){if(!game.screen)game.releaseAttack();else game.attackHeld=false;}if(e.button===2)game.placeHeld=false;dragging=false;});
   addEventListener('pointercancel',e=>{if(e.pointerType==='touch'){if(lastTouch?.id===e.pointerId)lastTouch=null;return;}game.drawState=null;game.attackHeld=false;game.placeHeld=false;dragging=false;});
-  canvas.addEventListener('auxclick',e=>{if(e.button===1&&!game.screen){e.preventDefault();if(game.creative)pickBlock();else open('emotes');}});
+  canvas.addEventListener('auxclick',e=>{if(e.button===1&&!game.screen){e.preventDefault();pickBlock();}});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('wheel',e=>{if(game.screen)return;e.preventDefault();game.select(game.state.selected+Math.sign(e.deltaY));},{passive:false});
   const stick=document.querySelector('#stick');let stickId=null;
@@ -89,6 +95,8 @@ try{
   const touchCrouch=document.querySelector('[data-touch="crouch"]');
   touchCrouch.addEventListener('pointerdown',()=>{if(!game.screen&&parkour.course.tower)movementInput(game,'ControlLeft',true);});
   for(const name of ['pointerup','pointercancel'])touchCrouch.addEventListener(name,()=>movementInput(game,'ControlLeft',false));
+  // Ctrl+W closes a browser tab and pages cannot cancel it, so ask before losing a running game.
+  addEventListener('beforeunload',e=>{if(!game.screen&&game.keys.has('ShiftLeft')&&isStandard(settings)){e.preventDefault();e.returnValue='';}});
   addEventListener('pagehide',()=>{game.save();storage.flush?.();game.audio.quiet();});
   let last=performance.now(),hudTimer=0,loaded=false,loadedEpoch=0;
   function frame(now){if(loadedEpoch!==renderer.epoch){loadedEpoch=renderer.epoch;loaded=false;document.querySelector('#loading').hidden=false;}const dt=Math.min(.05,(now-last)/1000);game.frameElapsed=Math.min(.25,Math.max(0,(now-last)/1000));last=now;multiplayer.modes?.update(dt);game.update(dt);multiplayer.update(dt);fieldGoals.update(dt);game.audio.update(game,dt);multiplayerPlayers.update(game,dt);parkourView.update(dt);arcade.frame(dt);parkourUI.updateFade();renderer.update(game,dt);hudTimer+=dt;if(hudTimer>.09){hudTimer=0;ui.update();multiplayerUI.update();multiplayer.modes?.renderHud();parkourUI.update();towerUI.update();}if(!loaded&&renderer.landingReady(game.pos)){loaded=true;document.querySelector('#loading').hidden=true;}requestAnimationFrame(frame);}

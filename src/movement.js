@@ -1,10 +1,10 @@
-import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=47';
-import {armorInfusion} from './infusions.js?v=43';
-import {potionPower} from './potions.js?v=43';
-import { trapAt } from './traps.js?v=43';
-import { BLOCKS, ITEMS } from './data.js?v=43';
-import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=43';
-import { CROUCH_KEYS } from './controls.js?v=43';
+import {developerMovementSpeed,developerFlag} from './developer-tools.js?v=48';
+import {armorInfusion} from './infusions.js?v=48';
+import {potionPower} from './potions.js?v=48';
+import { trapAt } from './traps.js?v=48';
+import { BLOCKS, ITEMS } from './data.js?v=48';
+import { WORLD_BOTTOM, WORLD_TOP } from './world.js?v=48';
+import { CROUCH_KEYS } from './controls.js?v=48';
 
 export const MOVEMENT = Object.freeze({ walk: 4.8, sprint: 7.4, jump: 8.8, gravity: 24, coyote: .11, buffer: .14, step: .52, mantle: 1.25 });
 const approach = (current, target, amount) => current < target ? Math.min(target, current + amount) : Math.max(target, current - amount);
@@ -169,7 +169,7 @@ export function movePlayer(g, dt) {
   g.crouching = wantsCrouch || g.world.intersects(g.pos.x, g.pos.y + .003, g.pos.z, 1.747);
   const inWater = g.world.waterAt(g.pos.x, g.pos.y + .8, g.pos.z), flying = (g.creative && g.flying || developerFlag(g, 'flight'));
   if (inWater || g.grounded || !g.state.inv[g.state.glider]) g.gliding = false;
-  const wantsSprint = g.touchSprint || (settings(g).sprintMode === 'toggle' ? !!g.sprintToggle : held(g, sprintKeys));
+  const wantsSprint = g.touchSprint || g.tapSprint || (settings(g).sprintMode === 'toggle' ? !!g.sprintToggle : held(g, sprintKeys));
   g.sprinting = g.moving && !g.crouching && !inWater && !g.gliding && !g.eating && (g.creative || g.state.food >= 6) && g.stamina > 3 && wantsSprint;
   g.stamina = Math.max(0, Math.min(100, g.stamina + dt * (g.sprinting ? -9 : 22)));
   const wing = ITEMS[g.state.glider], boost = Math.max(g.state.effects?.speed>0?1.5:1,1+potionPower(g.state,'speed')) * (1+(g.state.dimension==='nether'?armorInfusion(g.state,'ash_walker'):g.world.landmarks.some(l=>l.type==='ruin'&&Math.hypot(l.x-g.pos.x,l.z-g.pos.z)<24)?armorInfusion(g.state,'ruin_seeker'):0)) * (trapAt(g, g.pos)?.snare && !g.creative ? .25 : 1);

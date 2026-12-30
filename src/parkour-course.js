@@ -1,5 +1,5 @@
 // Original, deterministic course geometry shared by the game and terrain worker.
-import { TOWER_WORLDS, towerGeometry } from './tower-course.js?v=43';
+import { TOWER_WORLDS, towerGeometry } from './tower-course.js?v=48';
 export { TOWER_WORLDS };
 export const CLOUDSTEP = {
   id:'cloudstep-v1', name:'Cloudstep Circuit', subtitle:'A garden above the clouds',
