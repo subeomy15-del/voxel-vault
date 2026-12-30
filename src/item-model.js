@@ -1,8 +1,8 @@
-import {potionModel} from './potion-model.js?v=48';
-import {foodModel} from './food-model.js?v=48';
+import {potionModel} from './potion-model.js?v=49';
+import {foodModel} from './food-model.js?v=49';
 import * as THREE from '../vendor/three.module.js';
-import { ITEMS,BLOCKS,hash } from './data.js?v=48';
-import { toolModel,bowModel,gliderModel } from './models.js?v=48';
+import { ITEMS,BLOCKS,hash } from './data.js?v=49';
+import { toolModel,bowModel,gliderModel } from './models.js?v=49';
 // The same models supply catalogue renders and held equipment.
 export function itemModel(r,name){
  if(ITEMS[name]?.kind==='potion'||['potion','water_flask','empty_flask'].includes(name))return potionModel(name);

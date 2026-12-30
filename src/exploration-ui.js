@@ -1,6 +1,6 @@
-import {ITEMS} from './data.js?v=48';
-import {TRADE_OFFERS} from './exploration-content.js?v=48';
-import {icon} from './icons.js?v=48';
+import {ITEMS} from './data.js?v=49';
+import {TRADE_OFFERS} from './exploration-content.js?v=49';
+import {icon} from './icons.js?v=49';
 const distance=(g,p)=>Math.round(Math.hypot(g.pos.x-p.x,g.pos.z-p.z));
 export function explorationMarkup(g){
  const s=g.state,e=s.exploration;

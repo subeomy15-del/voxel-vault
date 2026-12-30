@@ -1,8 +1,8 @@
-import {CREATURES} from './creature-registry.js?v=48';
-import { ANIMALS,updateAnimal } from './wildlife.js?v=48';
-import { visibleBetween,findMobPath } from './navigation.js?v=48';
-import { updateDragon } from './dragon.js?v=48';
-import { EntityIndex } from './entity-index.js?v=48';
+import {CREATURES} from './creature-registry.js?v=49';
+import { ANIMALS,updateAnimal } from './wildlife.js?v=49';
+import { visibleBetween,findMobPath } from './navigation.js?v=49';
+import { updateDragon } from './dragon.js?v=49';
+import { EntityIndex } from './entity-index.js?v=49';
 
 export const ENEMIES = {
   trader:{name:'Wayfarer trader',hp:20,speed:0,damage:0,color:'#497b7c',glow:'#d6b894',passive:true,height:1.8,radius:.35,xp:0},

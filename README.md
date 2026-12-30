@@ -6,6 +6,12 @@ Latest: [Skybound Arcade — 12 parkour courses, six arcade games, and active AI
 
 A browser voxel adventure with an Overworld → Nether → Ender Dragon journey, building, crafting, farming, gliding and local saves. Joinable lobbies support shared Creative worlds, Bed Wars and Manhunt. Natural green foliage, textured blocks and soft shadows; no bloom.
 
+## Dream Defenders and the bright refresh
+
+**Dream Defenders** is an offline bed battle against AI: four teams of two on pillow islands. Stand on gold to earn stars, press **B** at home to shop, bridge out and break rival beds while guarding your own. Beds vanish after seven minutes.
+
+The home screen, HUD, block textures and all item icons were redrawn in one original style (`src/home.js`, `src/fresh.css`, `src/bright-icons.js`). The interface font is Fredoka, under the SIL Open Font License in `assets/fonts/LICENSE`.
+
 ## Standard controls
 
 WASD moves, Space jumps, **Shift** sneaks, **Ctrl** or a double-tap of **W** sprints, **E** opens the inventory, **Q** drops an item, right click uses or places, and middle click picks a block. Hover an inventory item and press 1–9 to move it to that hotbar slot. F1 hides the interface, F3 shows performance and F5 changes the camera. Settings → Gameplay → Control layout restores the previous Voxel Vault keys. In a browser, Ctrl + W can close the tab, so double-tap W is the safer sprint.

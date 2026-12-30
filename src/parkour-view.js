@@ -1,4 +1,4 @@
-import { PlayerModel } from './player-model.js?v=48';
+import { PlayerModel } from './player-model.js?v=49';
 import * as THREE from '../vendor/three.module.js';
 
 export class ParkourView {
@@ -6,7 +6,7 @@ export class ParkourView {
   reset(){
     for(const racer of this.racers)this.r.disposeGroup(racer.model.group);this.racers=[];
     this.root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();});this.root.clear();this.rings=[];
-    const p=this.parkour;if(!p.active||p.course.arena)return;
+    const p=this.parkour;if(!p.active||p.course.arena||p.course.dream)return;
     for(const [i,cp]of p.course.checkpoints.entries()){
       const ring=new THREE.Mesh(new THREE.RingGeometry(1.38,1.55,32),new THREE.MeshBasicMaterial({color:'#a4ddcf',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}));
       ring.rotation.x=-Math.PI/2;ring.position.set(cp.x,cp.y+.025,cp.z);this.root.add(ring);this.rings.push(ring);
@@ -18,7 +18,7 @@ export class ParkourView {
       this.sign('SUMMIT · CLAIM YOUR TROPHY',p.course.finish.x,p.course.finish.y+3,p.course.finish.z,5);
       return;
     }
-    this.sign('SHIFT + SPACE  •  RUN & JUMP',.5,14.6,1,3.8);
+    this.sign('DOUBLE-TAP W + SPACE  •  RUN & JUMP',.5,14.6,1,3.8);
     for(const pad of p.course.pads)this.sign('JUMP PAD  •  KEEP FORWARD',pad.x,pad.y+2.8,pad.z,3.8);
     this.sign('FINISH',p.course.finish.x,p.course.finish.y+3,p.course.finish.z-1,3.2);
     const points=p.course.platforms.map(([a,b,c,d,y])=>({x:(a+b)/2+.5,y,z:(c+d)/2+.5}));
@@ -33,7 +33,7 @@ export class ParkourView {
   }
   update(dt){
     const p=this.parkour;if(this.epoch!==this.r.epoch){this.epoch=this.r.epoch;this.reset();}
-    this.root.visible=p.active;if(!p.active||p.course.arena)return;
+    this.root.visible=p.active;if(!p.active||p.course.arena||p.course.dream)return;
     for(const racer of this.racers){
       const t=Math.max(0,p.timer.elapsed/racer.pace),index=Math.min(racer.points.length-2,Math.floor(t)),f=Math.min(1,t-index),a=racer.points[index],b=racer.points[index+1];
       const pos={x:a.x+(b.x-a.x)*f+racer.lane,y:a.y+(b.y-a.y)*f+Math.sin(f*Math.PI)*1.8,z:a.z+(b.z-a.z)*f};

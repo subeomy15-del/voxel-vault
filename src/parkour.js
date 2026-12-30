@@ -1,9 +1,9 @@
-import {developerFlag} from './developer-tools.js?v=48';
-import { CLOUDSTEP,COURSES } from './parkour-course.js?v=48';
-import { GameTimer } from './game-timer.js?v=48';
-import { freshState } from './save.js?v=48';
-import { TowerRuntime } from './tower-runtime.js?v=48';
-import { awardTowerSummit } from './tower-rewards.js?v=48';
+import {developerFlag} from './developer-tools.js?v=49';
+import { CLOUDSTEP,COURSES } from './parkour-course.js?v=49';
+import { GameTimer } from './game-timer.js?v=49';
+import { freshState } from './save.js?v=49';
+import { TowerRuntime } from './tower-runtime.js?v=49';
+import { awardTowerSummit } from './tower-rewards.js?v=49';
 
 export class Parkour {
   constructor(game){this.game=game;game.parkour=this;this.timer=new GameTimer();this.course=CLOUDSTEP;this.checkpoint=0;this.respawnTime=0;this.pulse=0;this.towerRuntime=new TowerRuntime(game,this);}

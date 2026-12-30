@@ -1,4 +1,4 @@
-import { ITEMS } from './data.js?v=48';
+import { ITEMS } from './data.js?v=49';
 
 export const DEVELOPER_CODE = '73918402658391047265';
 export const developerAllowed = game => !!game.state;
@@ -42,7 +42,7 @@ export function installDeveloperTools(game, ui, multiplayer) {
       const result = original(...args);
       if (game.screen === 'menu') {
         const top = ui.overlay.querySelector('.lobby-top');
-        if (top && !ui.overlay.querySelector('[data-dev-open]')) top.insertAdjacentHTML('afterend', `<button type="button" data-dev-open style="display:block;width:min(92%,1100px);margin:20px auto;padding:20px 24px;border:2px solid #b8d28a;border-radius:10px;background:#20382b;color:#f4f0d5;font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;text-align:left">Developer Tools <span style="float:right">Unlock with code →</span></button>`);
+        if (top && ui.overlay.querySelector('.block-lobby') && !ui.overlay.querySelector('[data-dev-open]')) top.insertAdjacentHTML('afterend', `<button type="button" data-dev-open style="display:block;width:min(92%,1100px);margin:20px auto;padding:20px 24px;border:2px solid #b8d28a;border-radius:10px;background:#20382b;color:#f4f0d5;font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;text-align:left">Developer Tools <span style="float:right">Unlock with code →</span></button>`);
       }
       return result;
     }

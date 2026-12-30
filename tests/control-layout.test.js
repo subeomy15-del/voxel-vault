@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=48';
-import {normalizeSettings} from '../src/settings.js?v=48';
+import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=49';
+import {normalizeSettings} from '../src/settings.js?v=49';
 
 test('standard layout is the default and translates only its own keys',()=>{
  const standard=normalizeSettings({}),vault=normalizeSettings({controlScheme:'vault'});
