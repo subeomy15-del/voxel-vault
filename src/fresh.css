@@ -65,3 +65,4 @@ h1,h2,h3,h4,strong,b,em,#loading,#loading *,#location strong{font-family:Fredoka
 #loading{background:linear-gradient(#37aefb,#c9f1ff)!important;color:var(--navy)!important}#loading strong{font-size:32px!important;font-weight:700!important}#loading small{color:var(--navy)!important;font-size:16px!important}#loading .loader-cube{color:#fff!important}
 body.dream-active .food-row,body.dream-active .stamina{display:none!important}
 @media(max-width:800px){.home .home-logo{margin:12px auto 20px}}
+#touch-controls [data-touch="crouch"][hidden]{display:block!important}body.arcade-active:not(.dream-active) #touch-controls [data-touch="crouch"]{display:none!important}

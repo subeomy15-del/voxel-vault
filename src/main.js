@@ -1,27 +1,27 @@
-import {installDeveloperTools} from './developer-tools.js?v=49';
-import { Arcade } from './arcade.js?v=49';
-import { TowerUI } from './tower-ui.js?v=49';
-import {potionFor} from './potions.js?v=49';
-import {installWorldDebug} from './world-debug.js?v=49';
-import {openDurableStorage} from './durable-storage.js?v=49';
-import {showStartupFailure} from './startup-errors.js?v=49';
-import { MultiplayerModes } from './multiplayer-modes.js?v=49';
-import { Parkour } from './parkour.js?v=49';
-import { ParkourUI } from './parkour-ui.js?v=49';
-import { ParkourView } from './parkour-view.js?v=49';
-import { movementInput,releaseJump } from './movement.js?v=49';
-import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=49';
-import { installControlPanels } from './control-panels.js?v=49';
-import { Multiplayer } from './multiplayer.js?v=49';
-import { MultiplayerUI } from './multiplayer-ui.js?v=49';
-import { MultiplayerPlayers } from './multiplayer-players.js?v=49';
-import { FieldGoals } from './field-goals.js?v=49';
-import { ITEMS,BLOCKS } from './data.js?v=49';
-import { Renderer } from './render.js?v=49';
-import { Game } from './game.js?v=49';
-import { Audio } from './audio.js?v=49';
-import { UI } from './ui.js?v=49';
-import { loadSettings,saveSettings } from './save.js?v=49';
+import {installDeveloperTools} from './developer-tools.js?v=50';
+import { Arcade } from './arcade.js?v=50';
+import { TowerUI } from './tower-ui.js?v=50';
+import {potionFor} from './potions.js?v=50';
+import {installWorldDebug} from './world-debug.js?v=50';
+import {openDurableStorage} from './durable-storage.js?v=50';
+import {showStartupFailure} from './startup-errors.js?v=50';
+import { MultiplayerModes } from './multiplayer-modes.js?v=50';
+import { Parkour } from './parkour.js?v=50';
+import { ParkourUI } from './parkour-ui.js?v=50';
+import { ParkourView } from './parkour-view.js?v=50';
+import { movementInput,releaseJump } from './movement.js?v=50';
+import { actionCode, applyLook, clearControls, hotbarIndex, isStandard, sprintTap } from './controls.js?v=50';
+import { installControlPanels } from './control-panels.js?v=50';
+import { Multiplayer } from './multiplayer.js?v=50';
+import { MultiplayerUI } from './multiplayer-ui.js?v=50';
+import { MultiplayerPlayers } from './multiplayer-players.js?v=50';
+import { FieldGoals } from './field-goals.js?v=50';
+import { ITEMS,BLOCKS } from './data.js?v=50';
+import { Renderer } from './render.js?v=50';
+import { Game } from './game.js?v=50';
+import { Audio } from './audio.js?v=50';
+import { UI } from './ui.js?v=50';
+import { loadSettings,saveSettings } from './save.js?v=50';
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
 export const settings=loadSettings(storage);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){settings.bobbing=false;settings.cameraEffects=false;}
@@ -38,7 +38,7 @@ try{
   towerUI=new TowerUI(game,ui,parkour,multiplayerUI);
   installControlPanels(game,ui,multiplayer);
   installDeveloperTools(game,ui,multiplayer);
-  const canvas=renderer.renderer.domElement;const use=()=>{if(game.interact()===true){game.placeHeld=true;game.placeTimer=.3;}};let dragging=false,lastTouch=null,lastSpace=0,expectedUnlock=false;
+  const canvas=renderer.renderer.domElement;const use=()=>{if(game.interact()===true){game.placeHeld=true;game.placeTimer=game.crouching?.08:.3;}};let dragging=false,lastTouch=null,lastSpace=0,expectedUnlock=false;
   const open=screen=>{if(game.screen===screen){ui.resume();return;}game.pause(screen);ui.render();};
   // Event fields are read-only, so handlers receive the translated action code instead.
   const translated=e=>({code:actionCode(e.code,settings),target:e.target,repeat:e.repeat,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,preventDefault:()=>e.preventDefault()});
@@ -69,7 +69,7 @@ try{
     if(arcade.active&&e.code==='KeyR'){arcade.dash();return;}
     if(parkour.active&&!arcade.active&&e.code==='KeyR'){parkour.resetToCheckpoint();return;}
     const slot=hotbarIndex(e.code);if(slot>=0&&slot<game.state.bar.length)game.select(slot);
-    if(e.code==='Space'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Taking the scenic route':'Back on solid ground',game.flying?'Space to rise · Sneak to descend':'');}lastSpace=performance.now();game.jump();}
+    if(e.code==='Space'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Taking the scenic route':'Back on solid ground',game.flying?'Space to rise · Crouch to descend':'');}lastSpace=performance.now();game.jump();}
     if(parkour.active)return;
     if(e.code==='KeyY'&&multiplayer.active)multiplayer.ping().catch(error=>game.toast('Could not send ping',error.message));if(e.code==='KeyL')game.toggleGlide();if(e.code==='KeyR')game.dash();if(e.code==='KeyT')game.rotateBuilding();if(e.code==='KeyE')use();if(e.code==='KeyB'){ui.catalogue=true;open('inventory');}if(e.code==='KeyF'){if(potionFor(game.held))game.drink(game.held);else game.eatAvailable();}if(e.code==='KeyQ')game.dropHeld(isStandard(settings)?e.ctrlKey:e.shiftKey);
   });
@@ -96,10 +96,10 @@ try{
   stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e);});for(const name of ['pointerup','pointercancel'])stick.addEventListener(name,()=>{stickId=null;game.touch={x:0,z:0};stick.firstElementChild.style.transform='';});
   for(const button of document.querySelectorAll('[data-touch]')){button.addEventListener('pointerdown',e=>{e.preventDefault();if(game.screen)return;game.audio.start();button.setPointerCapture(e.pointerId);if(button.dataset.touch==='attack'){game.attackHeld=true;game.attack();}if(button.dataset.touch==='jump'){if(game.creative&&performance.now()-lastSpace<300){game.flying=!game.flying;game.toast(game.flying?'Flight enabled':'Flight disabled','Hold jump to rise.');}lastSpace=performance.now();game.jump();game.keys.add('Space');}if(button.dataset.touch==='glide')game.toggleGlide();if(button.dataset.touch==='firecracker')game.useFirecracker();if(button.dataset.touch==='dash'){if(parkour.active)game.touchSprint=!game.touchSprint;else game.dash();}if(button.dataset.touch==='heal')game.eatAvailable();if(button.dataset.touch==='interact')use();});for(const name of ['pointerup','pointercancel'])button.addEventListener(name,e=>{e.stopPropagation();if(button.dataset.touch==='attack'){if(name==='pointerup')game.releaseAttack();else game.drawState=null;game.attackHeld=false;}if(button.dataset.touch==='interact')game.placeHeld=false;if(button.dataset.touch==='jump'){game.keys.delete('Space');releaseJump(game);}});}
   const touchCrouch=document.querySelector('[data-touch="crouch"]');
-  touchCrouch.addEventListener('pointerdown',()=>{if(!game.screen&&parkour.course.tower)movementInput(game,'ControlLeft',true);});
+  touchCrouch.addEventListener('pointerdown',()=>{if(!game.screen&&(parkour.course.tower||!parkour.active||arcade.dream.active))movementInput(game,'ControlLeft',true);});
   for(const name of ['pointerup','pointercancel'])touchCrouch.addEventListener(name,()=>movementInput(game,'ControlLeft',false));
   // Ctrl+W closes a browser tab and pages cannot cancel it, so ask before losing a running game.
-  addEventListener('beforeunload',e=>{if(!game.screen&&game.keys.has('ShiftLeft')&&isStandard(settings)){e.preventDefault();e.returnValue='';}});
+  addEventListener('beforeunload',e=>{if(!game.screen&&game.keys.has('ControlLeft')){e.preventDefault();e.returnValue='';}});
   addEventListener('pagehide',()=>{game.save();storage.flush?.();game.audio.quiet();});
   let last=performance.now(),hudTimer=0,loaded=false,loadedEpoch=0;
   function frame(now){if(loadedEpoch!==renderer.epoch){loadedEpoch=renderer.epoch;loaded=false;document.querySelector('#loading').hidden=false;}const dt=Math.min(.05,(now-last)/1000);game.frameElapsed=Math.min(.25,Math.max(0,(now-last)/1000));last=now;multiplayer.modes?.update(dt);game.update(dt);multiplayer.update(dt);fieldGoals.update(dt);game.audio.update(game,dt);multiplayerPlayers.update(game,dt);parkourView.update(dt);arcade.frame(dt);parkourUI.updateFade();renderer.update(game,dt);hudTimer+=dt;if(hudTimer>.09){hudTimer=0;ui.update();multiplayerUI.update();multiplayer.modes?.renderHud();parkourUI.update();towerUI.update();}if(!loaded&&renderer.landingReady(game.pos)){loaded=true;document.querySelector('#loading').hidden=true;}requestAnimationFrame(frame);}

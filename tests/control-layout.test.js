@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=49';
-import {normalizeSettings} from '../src/settings.js?v=49';
+import {actionCode,controlLabel,controlRows,sprintTap} from '../src/controls.js?v=50';
+import {normalizeSettings} from '../src/settings.js?v=50';
 
 test('standard layout is the default and translates only its own keys',()=>{
  const standard=normalizeSettings({}),vault=normalizeSettings({controlScheme:'vault'});
  assert.equal(standard.controlScheme,'standard');assert.equal(normalizeSettings({controlScheme:'bad'}).controlScheme,'standard');
- assert.equal(actionCode('ShiftLeft',standard),'KeyX');assert.equal(actionCode('ControlLeft',standard),'ShiftLeft');assert.equal(actionCode('KeyE',standard),'Tab');
+ assert.equal(actionCode('ShiftLeft',standard),'ShiftLeft');assert.equal(actionCode('KeyC',standard),'KeyC');assert.equal(actionCode('KeyE',standard),'Tab');
  assert.equal(actionCode('KeyW',standard),'KeyW');assert.equal(actionCode('constructor',standard),'constructor');
  for(const key of ['ShiftLeft','ControlLeft','KeyE'])assert.equal(actionCode(key,vault),key);
- assert.equal(controlLabel('sprint',standard),'Ctrl');assert.equal(controlLabel('sprint',vault),'Shift');
+ assert.equal(controlLabel('crouch',standard),'C');assert.equal(controlLabel('sprint',vault),'Shift');
  for(const s of [standard,vault]){const keys=controlRows(s).map(r=>r[0]);assert.equal(new Set(keys).size,keys.length);}
 });
 test('double tapping forward sprints until released',()=>{

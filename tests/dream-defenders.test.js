@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DreamRound} from '../src/dream-round.js?v=49';
-import {dreamGeometry,DREAM_TEAMS,bedOf,DREAM_COURSE} from '../src/dream-map.js?v=49';
-import {courseGeometry} from '../src/parkour-course.js?v=49';
+import {DreamRound} from '../src/dream-round.js?v=50';
+import {dreamGeometry,DREAM_TEAMS,bedOf,DREAM_COURSE} from '../src/dream-map.js?v=50';
+import {courseGeometry} from '../src/parkour-course.js?v=50';
 const seeded=seed=>()=>{seed=Math.imul(seed^seed>>>15,seed|1);seed^=seed+Math.imul(seed^seed>>>7,seed|61);return ((seed^seed>>>14)>>>0)/4294967296;};
 export function match(seed){
   const base=dreamGeometry().blocks,edits=new Map();

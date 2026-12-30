@@ -1,30 +1,30 @@
-import {developerFlag} from './developer-tools.js?v=49';
-import {bagRoom,bagCount,BAG_CAPACITY,STACK_SIZE} from './bag-capacity.js?v=49';
-import {creatureSpawn} from './creature-registry.js?v=49';
-import {tickRuinEncounters,defeatRuinGuard,ruinEquipment} from './ruin-encounters.js?v=49';
-import {biomeEnemy} from './biome-ecology.js?v=49';
-import {useRod,claimSeaCache,activateWaystone,travelWaystone,trade,tickExploration} from './exploration.js?v=49';
-import {infuse,infusionValue,armorInfusion,secureRandom} from './infusions.js?v=49';
-import {ALTARS} from './infusion-registry.js?v=49';
-import {drinkPotion,potionFor,potionPower,potionDamageMultiplier} from './potions.js?v=49';
-import { armBlast,cancelDelayedActions } from './delayed-actions.js?v=49';
-import { saveHealth,preserveBeforeReplacement } from './save-health.js?v=49';
-import { NETHER_EXIT,NETHER_END,realmDestination } from './nether.js?v=49';
-import { installOutposts,FORGE_OFFERS } from './expeditions.js?v=49';
-import { canonicalItem,normalizeResources } from './resource-map.js?v=49';
-import { installDragonArena,summonDragon,defeatDragon,DRAGON_ALTAR } from './dragon.js?v=49';
-import { captureRealm,emptyRealm,RIFT_ANCHORS } from './realms.js?v=49';
-import { World,cellKey,WORLD_LIMIT,WORLD_BOTTOM,WORLD_TOP,SEA_LEVEL } from './world.js?v=49';
-import { ITEMS,BLOCKS,SMELTING,CROPS,CROP_BLOCKS,MATURE_CROPS,TIMBER,RECIPES,craft,maxCraft,hash,dailySeed } from './data.js?v=49';
-import { freshState,loadState,saveState,slotKey,importLegacy } from './save.js?v=49';
-import { ENEMIES,launchBolt,updateEnemies,targetMob } from './combat.js?v=49';
-import { movePlayer,requestJump } from './movement.js?v=49';
-import { overlapsBlock } from './shapes.js?v=49';
-import { activeEffect,canEat,consumeFood,tickSurvival } from './survival.js?v=49';
-import { ANIMALS,animalKind,tickAquaticLife } from './wildlife.js?v=49';
-import { CHAPTERS,journeyStage } from './journey.js?v=49';
-import { enchantGear,weaponPower,miningPower,armorProtection,awardAura } from './enchanting.js?v=49';
-import { tickTraps,trapAt } from './traps.js?v=49';
+import {developerFlag} from './developer-tools.js?v=50';
+import {bagRoom,bagCount,BAG_CAPACITY,STACK_SIZE} from './bag-capacity.js?v=50';
+import {creatureSpawn} from './creature-registry.js?v=50';
+import {tickRuinEncounters,defeatRuinGuard,ruinEquipment} from './ruin-encounters.js?v=50';
+import {biomeEnemy} from './biome-ecology.js?v=50';
+import {useRod,claimSeaCache,activateWaystone,travelWaystone,trade,tickExploration} from './exploration.js?v=50';
+import {infuse,infusionValue,armorInfusion,secureRandom} from './infusions.js?v=50';
+import {ALTARS} from './infusion-registry.js?v=50';
+import {drinkPotion,potionFor,potionPower,potionDamageMultiplier} from './potions.js?v=50';
+import { armBlast,cancelDelayedActions } from './delayed-actions.js?v=50';
+import { saveHealth,preserveBeforeReplacement } from './save-health.js?v=50';
+import { NETHER_EXIT,NETHER_END,realmDestination } from './nether.js?v=50';
+import { installOutposts,FORGE_OFFERS } from './expeditions.js?v=50';
+import { canonicalItem,normalizeResources } from './resource-map.js?v=50';
+import { installDragonArena,summonDragon,defeatDragon,DRAGON_ALTAR } from './dragon.js?v=50';
+import { captureRealm,emptyRealm,RIFT_ANCHORS } from './realms.js?v=50';
+import { World,cellKey,WORLD_LIMIT,WORLD_BOTTOM,WORLD_TOP,SEA_LEVEL } from './world.js?v=50';
+import { ITEMS,BLOCKS,SMELTING,CROPS,CROP_BLOCKS,MATURE_CROPS,TIMBER,RECIPES,craft,maxCraft,hash,dailySeed } from './data.js?v=50';
+import { freshState,loadState,saveState,slotKey,importLegacy } from './save.js?v=50';
+import { ENEMIES,launchBolt,updateEnemies,targetMob } from './combat.js?v=50';
+import { movePlayer,requestJump } from './movement.js?v=50';
+import { overlapsBlock } from './shapes.js?v=50';
+import { activeEffect,canEat,consumeFood,tickSurvival } from './survival.js?v=50';
+import { ANIMALS,animalKind,tickAquaticLife } from './wildlife.js?v=50';
+import { CHAPTERS,journeyStage } from './journey.js?v=50';
+import { enchantGear,weaponPower,miningPower,armorProtection,awardAura } from './enchanting.js?v=50';
+import { tickTraps,trapAt } from './traps.js?v=50';
 
 export class Game {
   constructor(renderer,audio,storage){this.renderer=renderer;this.audio=audio;this.storage=storage;this.keys=new Set();this.screen='menu';this.serial=0;this.touch={x:0,z:0};this.events=[];const saved=loadState(storage);if(!saved&&saveHealth(storage,slotKey('adventure')).blocked)throw Error('The saved world is unreadable. Its data has been preserved; no replacement world was started.');this.state=saved||freshState();this.loadWorld();}
@@ -280,7 +280,7 @@ export class Game {
     if(this.held==='sea_chart'){this.pause('sea-charts');this.emit('screen');return;}
     if(potionFor(this.held))return this.drink();
     if(this.multiplayer?.modes?.interact())return;
-    if(this.keys.has('KeyX')&&ITEMS[this.held]?.place)return this.place();
+    if(this.crouching&&ITEMS[this.held]?.place)return this.place();
     if(ITEMS[this.held]?.kind==='hoe'&&['grass','dirt','farmland'].includes(this.target?.type)){this.till();return;}
     if(ITEMS[this.held]?.crop&&this.target?.type==='farmland'){this.plant();return;}
     const n=this.nearest();
@@ -397,11 +397,29 @@ export class Game {
     delete this.state.crops[cellKey(t.x,t.y,t.z)];if(mature)this.state.stats.harvested++;
     this.renderer.burst(t.x+.5,t.y+.4,t.z+.5,BLOCKS[t.type].color,5);this.audio.play('mine');this.renderer.swing=1;return true;
   }
+  /**
+   * While sneaking off an edge, find the empty cell the player is stepping over.
+   * It must touch an existing block, so bridges always grow from solid ground.
+   */
+  sneakBridgeCell(){
+    if(!this.crouching||!this.grounded||this.flying)return null;
+    const y=Math.floor(this.pos.y+.01)-1,wish=this.wish||{x:0,z:0},cells=[[this.pos.x,this.pos.z]];
+    if(Math.hypot(wish.x,wish.z)>.1){
+      const ahead=[[this.pos.x+Math.sign(wish.x)*.5,this.pos.z],[this.pos.x,this.pos.z+Math.sign(wish.z)*.5]];
+      if(Math.abs(wish.z)>Math.abs(wish.x))ahead.reverse();
+      // Ignore the tiny sideways part of a nearly straight walk.
+      cells.push(ahead[0]);if(Math.min(Math.abs(wish.x),Math.abs(wish.z))>.35)cells.push(ahead[1]);
+    }
+    for(const [px,pz]of cells){const x=Math.floor(px),z=Math.floor(pz);if(!this.world.get(x,y,z)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>this.world.solid(x+a,y,z+b)))return {x,y,z};}
+    return null;
+  }
   placement(bridge=false){
     const held=this.held,item=ITEMS[held];if(!item?.place||!this.state.inv[held])return null;
     let type=held,x,y,z,merge=false;
     if(item.shape==='stairs'){const facing=((Math.round(-this.yaw/(Math.PI/2))+this.buildRotation)%4+4)%4;type=held+['','_e','_s','_w'][facing];}
-    if(bridge){x=Math.floor(this.pos.x-Math.sin(this.yaw)*1.3);z=Math.floor(this.pos.z-Math.cos(this.yaw)*1.3);y=Math.floor(this.pos.y)-1;}
+    const edge=bridge||item.shape||!BLOCKS[type]?.solid?null:this.sneakBridgeCell();
+    if(edge)({x,y,z}=edge);
+    else if(bridge){x=Math.floor(this.pos.x-Math.sin(this.yaw)*1.3);z=Math.floor(this.pos.z-Math.cos(this.yaw)*1.3);y=Math.floor(this.pos.y)-1;}
     else{
       const t=this.target;if(!t)return null;
       if(item.shape==='slab'&&t.type===held&&t.normal.y>0){x=t.x;y=t.y;z=t.z;type=item.texture;merge=true;}
@@ -510,7 +528,7 @@ export class Game {
     this.cropTimer+=dt;if(this.cropTimer>1){this.cropTimer=0;this.growCrops();this.updateJourney();}
     this.move(dt);tickExploration(this,dt);if(!this.multiplayer?.competitive){tickTraps(this,dt);this.updateHeat();}if(this.screen)return;this.updateFortress();if(this.tickRift(dt))return;this.updateMobs(dt);tickAquaticLife(this,dt);if(this.screen)return;
     this.target=this.world.raycast({x:this.pos.x,y:this.pos.y+(this.crouching?1.15:1.58),z:this.pos.z},this.direction(),6);
-    if(this.placeHeld){this.placeTimer-=dt;if(this.placeTimer<=0){this.place();this.placeTimer=.16;}}
+    if(this.placeHeld){this.placeTimer-=dt;if(this.placeTimer<=0){this.place();this.placeTimer=this.crouching?.07:.16;}}
     if(this.drawState){if(this.drawState.item!==this.held)this.drawState=null;else this.drawState.time+=dt;}
     this.mobTarget=targetMob(this,6);
     if(this.attackHeld){if(['sword','bow'].includes(ITEMS[this.held]?.kind)||this.mobTarget?.distance<=4){this.mineProgress=0;this.attack();}else this.mine(dt);}else{this.mineProgress=0;this.mineKey='';}

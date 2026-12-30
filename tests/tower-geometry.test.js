@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TOWER_WORLDS, towerGeometry } from '../src/tower-course.js?v=49';
-import { CAMPAIGN, COURSES, courseGeometry } from '../src/parkour-course.js?v=49';
-import { BLOCKS } from '../src/data.js?v=49';
-import { World, WORLD_TOP } from '../src/world.js?v=49';
-import { Game } from '../src/game.js?v=49';
-import { Parkour } from '../src/parkour.js?v=49';
+import { TOWER_WORLDS, towerGeometry } from '../src/tower-course.js?v=50';
+import { CAMPAIGN, COURSES, courseGeometry } from '../src/parkour-course.js?v=50';
+import { BLOCKS } from '../src/data.js?v=50';
+import { World, WORLD_TOP } from '../src/world.js?v=50';
+import { Game } from '../src/game.js?v=50';
+import { Parkour } from '../src/parkour.js?v=50';
 
 const center = p => ({ x: (p[0] + p[1]) / 2 + .5, y: p[4], z: (p[2] + p[3]) / 2 + .5 });
 function harness() {

@@ -1,10 +1,10 @@
 import * as THREE from '../vendor/three.module.js';
-import {PlayerModel} from './player-model.js?v=49';
-import {developerFlag} from './developer-tools.js?v=49';
-import {icon} from './icons.js?v=49';
-import {ITEMS} from './data.js?v=49';
-import {DreamRound,DREAM_SHOP,SWORDS} from './dream-round.js?v=49';
-import {DREAM_COURSE,DREAM_TEAMS,generatorOf,spawnOf} from './dream-map.js?v=49';
+import {PlayerModel} from './player-model.js?v=50';
+import {developerFlag} from './developer-tools.js?v=50';
+import {icon} from './icons.js?v=50';
+import {ITEMS} from './data.js?v=50';
+import {DreamRound,DREAM_SHOP,SWORDS} from './dream-round.js?v=50';
+import {DREAM_COURSE,DREAM_TEAMS,generatorOf,spawnOf} from './dream-map.js?v=50';
 const clock=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.floor(Math.max(0,t)%60)).padStart(2,'0')}`;
 /** Connects the Dream Defenders rules to the player, world, scene and interface. */
 export class DreamDefenders{
@@ -56,7 +56,7 @@ export class DreamDefenders{
     if(p.alive){p.x=g.pos.x;p.y=g.pos.y;p.z=g.pos.z;if(p.developerGod&&g.pos.y<4)this.spawnPlayer();}
     g.target=p.alive?g.world.raycast({x:g.pos.x,y:g.pos.y+(g.crouching?1.15:1.58),z:g.pos.z},g.direction(),5):null;
     if(g.attackHeld&&p.alive&&r.countdown<=0){if(this.aimed()){this.mineTime=0;g.mineProgress=0;this.attack();}else this.mine(dt);}else{this.mineTime=0;g.mineProgress=0;}
-    if(g.placeHeld&&(this.placeWait-=dt)<=0){this.placeWait=.15;this.use();}
+    if(g.placeHeld&&(this.placeWait-=dt)<=0){this.placeWait=g.crouching?.07:.15;this.use();}
     r.update(dt);
     for(const e of r.events.splice(0))this.event(e);
     g.state.hp=Math.max(0,p.hp);

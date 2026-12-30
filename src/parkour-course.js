@@ -1,6 +1,6 @@
 // Original, deterministic course geometry shared by the game and terrain worker.
-import {DREAM_COURSE,dreamGeometry} from './dream-map.js?v=49';
-import { TOWER_WORLDS, towerGeometry } from './tower-course.js?v=49';
+import {DREAM_COURSE,dreamGeometry} from './dream-map.js?v=50';
+import { TOWER_WORLDS, towerGeometry } from './tower-course.js?v=50';
 export { TOWER_WORLDS };
 export const CLOUDSTEP = {
   id:'cloudstep-v1', name:'Cloudstep Circuit', subtitle:'A garden above the clouds',

@@ -1,6 +1,6 @@
-import {tickShipwrecks} from './shipwrecks.js?v=49';
-import {BLOCKS,hash} from './data.js?v=49';
-import {TRADE_OFFERS} from './exploration-content.js?v=49';
+import {tickShipwrecks} from './shipwrecks.js?v=50';
+import {BLOCKS,hash} from './data.js?v=50';
+import {TRADE_OFFERS} from './exploration-content.js?v=50';
 const key=p=>`${p.x},${p.y},${p.z}`;
 const validPosition=p=>p&&['x','y','z'].every(k=>Number.isInteger(p[k])&&Math.abs(p[k])<1000000)&&p.y>-64&&p.y<94;
 export function readExploration(raw={}){

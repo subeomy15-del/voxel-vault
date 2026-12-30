@@ -1,12 +1,12 @@
-import {SkyLife} from './sky-life.js?v=49';
-import {weatherAt,localConditions} from './weather.js?v=49';
-import {WeatherView} from './weather-view.js?v=49';
-import {habitatInstances} from './visual-habitat.js?v=49';
-import {BIOME_DEFINITIONS} from './biome-registry.js?v=49';
-import {BIOME_DETAIL} from './biome-detail.js?v=49';
-import {ATMOSPHERES} from './atmosphere-profiles.js?v=49';
+import {SkyLife} from './sky-life.js?v=50';
+import {weatherAt,localConditions} from './weather.js?v=50';
+import {WeatherView} from './weather-view.js?v=50';
+import {habitatInstances} from './visual-habitat.js?v=50';
+import {BIOME_DEFINITIONS} from './biome-registry.js?v=50';
+import {BIOME_DETAIL} from './biome-detail.js?v=50';
+import {ATMOSPHERES} from './atmosphere-profiles.js?v=50';
 import * as THREE from '../vendor/three.module.js';
-import { hash } from './data.js?v=49';
+import { hash } from './data.js?v=50';
 export class Scenery {
   constructor(renderer){
     this.atmospheres=Object.fromEntries(Object.entries(ATMOSPHERES).map(([id,p])=>[id,Object.fromEntries(Object.entries(p).map(([k,color])=>[k,new THREE.Color(color)]))]));this.targetZenith=new THREE.Color();this.targetHorizon=new THREE.Color();
